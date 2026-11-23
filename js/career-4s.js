@@ -47,7 +47,7 @@ const FS_AREAS = [
       // 價值（Values）：問的是「知不知道自己在乎什麼」，還沒有方向的人也能回答
       { q: '你清楚自己在工作上最在乎什麼嗎？', hint: '例如成就感、穩定、自由、學習、陪家人的時間。', low: '很模糊，說不上來', high: '很清楚',
         tip: '寫下工作上你最在乎的三件事，之後遇到選擇就拿它們來對照。' },
-      { q: '你分得清自己缺的是技能，還是只是缺信心嗎？', low: '一團亂，說不清', high: '很清楚缺什麼',
+      { q: '你分得清目前需要補充的是技能，還是對自己的信心嗎？', low: '一團亂，說不清', high: '很清楚需要什麼',
         tip: '把擔心的事分成兩欄：「我還不會的」和「我會但沒把握的」，各挑一項先處理。' }
     ]
   },
@@ -97,7 +97,8 @@ const FS_FLAT = FS_AREAS.flatMap((area, a) =>
 const state = {
   step: 0,
   answers: new Array(FS_FLAT.length).fill(null),
-  change: ''
+  change: '',
+  priority: null
 };
 let advanceTimer = null;
 let reportSending = false;
@@ -211,23 +212,41 @@ function renderResult() {
   echo.hidden = !state.change;
   echo.textContent = state.change ? `你正在面對：${state.change}` : ''; // textContent：使用者輸入不進 innerHTML
 
-  const actionBlock = (question) => `<div class="fs-action">
-        <h3 class="fs-action-title">這週做一件小事</h3>
-        <p class="fs-action-text">${question.tip}</p>
-        <p class="fs-action-why">因為這一題你給的分數最低：${question.q}</p>
-      </div>`;
+  const priority = el('fs-priority');
+  const plan = el('fs-plan');
+  priority.hidden = sum.weakest.length < 2;
+  plan.hidden = sum.weakest.length > 1 && state.priority === null;
+  if (sum.weakest.length > 1) {
+    el('fs-priority-options').innerHTML = sum.weakest.map((a) =>
+      `<button type="button" class="fs-btn fs-btn-ghost${state.priority === a ? ' is-selected' : ''}" data-priority="${a}" aria-pressed="${state.priority === a}">${FS_AREAS[a].name}（${formatScore(sum.averages[a])} 分）</button>`
+    ).join('');
+  }
+
+  function renderPlan(areaIdx) {
+    const area = FS_AREAS[areaIdx];
+    const question = lowestQuestion(areaIdx);
+    const isTied = sum.weakest.length > 1;
+    plan.hidden = false;
+    el('fs-plan-title').textContent = `${area.name}｜${area.theory}`;
+    el('fs-plan-context').textContent = area.weak;
+    el('fs-plan-action').textContent = question.tip;
+    el('fs-plan-when').textContent = '這週找 15 分鐘，安排在一個比較不趕的時段。';
+    el('fs-plan-done').textContent = `完成上面的動作，並留下可回頭看的紀錄。對照你的作答：「${question.q}」`;
+    el('fs-plan-bridge').textContent = `這一步先照顧 4S 的「${area.theory}」。如果做的過程發現需要別人或資源協助，可以把它列為下一步。`;
+    if (!isTied) priority.hidden = true;
+  }
 
   if (allTied) {
-    // 四項同分：沒有哪一隻特別短，改從全部題目裡分數最低的那一題給建議
+    // 四項同分：沒有特別突出的優先面向，讓使用者自行選擇著手方向
     const lowest = FS_FLAT[state.answers.indexOf(Math.min(...state.answers))].question;
     el('fs-result-label').textContent = '盤點結果';
     el('fs-weak').innerHTML = `<article class="fs-weak-item fs-weak-even">
       <h2 class="fs-weak-name">四隻腳一樣長</h2>
       <p class="fs-weak-desc">${allStrong
         ? '四個方向都站得穩，照現在的步調走就好。想更穩的話，可以從下面這件小事開始。'
-        : '沒有哪一隻特別短，所以不用急著找「問題出在哪」。先從分數最低的那一題開始補。'}</p>
-      ${actionBlock(lowest)}
+        : '四個面向目前分數相同，不必急著找問題。可以先選一個此刻最想照顧的方向。'}</p>
     </article>`;
+    if (state.priority !== null) renderPlan(state.priority);
   } else {
     el('fs-result-label').textContent = allStrong
       ? '四隻腳都站得穩。想更穩的話，可以多顧一點的是'
@@ -238,9 +257,10 @@ function renderResult() {
       <h2 class="fs-weak-name">${area.name}</h2>
       <p class="fs-weak-theory">4S 理論裡的「${area.theory}」</p>
       ${allStrong ? '' : `<p class="fs-weak-desc">${area.weak}</p>`}
-      ${actionBlock(lowestQuestion(a))}
     </article>`;
     }).join('');
+    if (sum.weakest.length === 1) renderPlan(sum.weakest[0]);
+    else if (state.priority !== null && sum.weakest.includes(state.priority)) renderPlan(state.priority);
   }
 
   el('fs-legs').innerHTML = FS_AREAS.map((area, a) => {
@@ -257,7 +277,7 @@ function renderResult() {
   el('fs-strong').hidden = allTied;
   if (!allTied) {
     const names = sum.strongest.map((a) => `「${FS_AREAS[a].name}」`).join('和');
-    el('fs-strong').textContent = `你最穩的是${names}。先靠它撐著，再慢慢補短的那一邊。`;
+    el('fs-strong').textContent = `你目前較有把握的是${names}。可以運用這份資源，支持自己照顧其他面向。`;
   }
 
   return sum;
@@ -337,6 +357,7 @@ function handleStart() {
   state.step = 0;
   state.answers.fill(null);
   state.change = el('fs-change').value.trim();
+  state.priority = null;
   showPanel('fs-quiz');
   renderStep();
   focusTop(el('fs-question'), el('fs-quiz'));
@@ -394,6 +415,13 @@ function init() {
   el('fs-scale').addEventListener('click', (e) => {
     const btn = e.target.closest('.fs-score');
     if (btn) handleScore(Number(btn.dataset.v));
+  });
+  el('fs-priority-options').addEventListener('click', (e) => {
+    const button = e.target.closest('[data-priority]');
+    if (button) {
+      state.priority = Number(button.dataset.priority);
+      renderResult();
+    }
   });
 }
 
