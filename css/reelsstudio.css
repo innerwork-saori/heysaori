@@ -142,6 +142,41 @@
   color: var(--accent3);
 }
 
+/* ── APPLY CTAs（導覽列＋段落內） ── */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.nav-apply {
+  padding: 0.4rem 1rem;
+  background: var(--accent2);
+  color: var(--ink);
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s, background 0.3s;
+}
+.nav-apply.is-visible {
+  visibility: visible;
+  opacity: 1;
+}
+.nav-apply:hover { background: var(--accent3); }
+
+.section-cta {
+  margin-top: 2.8rem;
+  text-align: center;
+}
+.section-cta-text {
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  margin-bottom: 1rem;
+}
+
 /* ── SHARED SECTION ── */
 .section {
   padding: 5rem 2rem;
@@ -270,6 +305,33 @@
   color: var(--text-mid);
   margin-bottom: 0.8rem;
 }
+.console-shots {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  grid-template-areas:
+    "steps review"
+    "style review";
+  gap: 1.4rem 1.6rem;
+  align-items: start;
+  margin-top: 1.6rem;
+}
+.shot-steps  { grid-area: steps; }
+.shot-style  { grid-area: style; }
+.shot-review { grid-area: review; }
+.console-shot { margin: 0; }
+.console-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--paper-mid);
+  border-radius: 6px;
+}
+.console-shot figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
 .console-note {
   margin-top: 1rem;
   font-size: 0.85rem;
@@ -560,6 +622,11 @@ footer .footer-links a:hover { color: var(--accent3); }
   .start-grid { grid-template-columns: 1fr; }
   .video-grid { flex-direction: column; align-items: center; }
   .console-box { padding: 1.5rem 1.25rem; }
+  .console-shots { grid-template-columns: 1fr; grid-template-areas: "steps" "style" "review"; }
+  .shot-review { max-width: 240px; margin: 0 auto; }
+  /* 手機寬度不夠：按鈕出現時換掉右上角的標題 */
+  .nav-apply:not(.is-visible) { display: none; }
+  .nav-right:has(.nav-apply.is-visible) .nav-title { display: none; }
   .about-inner { grid-template-columns: 1fr; gap: 1.4rem; text-align: center; }
   .about-portrait { margin: 0 auto; }
 }
