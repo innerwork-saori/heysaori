@@ -67,6 +67,15 @@
   opacity: 0;
   animation: fadeUp 0.9s 0.9s ease forwards;
 }
+.hero-os-note {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: rgba(250,247,242,0.55);
+  opacity: 0;
+  animation: fadeIn 0.9s 1s ease forwards;
+}
+.hero-os-note a { color: var(--accent3); }
 .hero-meta {
   margin-top: 1.8rem;
   font-family: 'EB Garamond', serif;
@@ -473,6 +482,21 @@
 .install-list a {
   color: var(--accent1);
   font-weight: 500;
+}
+.start-mac {
+  margin-top: 1.2rem;
+  background: var(--paper-warm);
+  border-left: 3px solid var(--accent2);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.82rem;
+  color: var(--text-mid);
+}
+.start-mac-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent1);
+  margin-bottom: 0.3rem;
 }
 .start-note {
   margin-top: 1rem;
