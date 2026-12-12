@@ -162,6 +162,26 @@
 - 表單與結果區要容易理解
 - 可以加上 example text 或 placeholder 幫助使用
 
+## 社群分享預覽（OG）
+
+每個新增的頁面都要做 OG，和頁面一起完成。沒有設定時，Threads 等平台會自己抓頁面上的圖來裁切，曾經把大頭照的頭切掉。
+
+標籤：
+- 放在 `<head>` 的 `title`、`description` 之後，直接參考 `booking.html` 的「社群分享預覽」區塊
+- 必備：`og:type`、`og:site_name`、`og:url`、`og:title`、`og:description`、`og:image`、`og:image:width`、`og:image:height`、`og:image:alt`、`twitter:card`（`summary_large_image`）
+- `og:url` 和 `og:image` 一律用完整網址（`https://lab.heysaori.com/...`）
+- `og:title`、`og:description` 沿用頁面既有文案，不要另外編造
+
+縮圖：
+- 每頁一張專用圖，存成 `images/og-<頁面檔名>.jpg`，尺寸 1200×630
+- 主網站風格的頁面：用 `images/Saori_Banner(Empty).webp` 裁左側 1510×793 再縮成 1200×630，右下空白處放頁面標題（Noto Serif TC 粗體、`#1c1a17`）和一句短說明（Noto Sans TC、`#8b6f47`）
+- 獨立風格的頁面（例如 `ai_mage_rpg_lineage.html`）：用該頁自己的視覺風格，不要套主網站底圖
+
+完成前檢查：
+- 實際打開縮圖，確認頭沒有被切到、文字沒有超出邊界
+- 上線後確認 `og:image` 的網址打得開
+- 之後改了頁面標題或縮圖上的資訊（例如諮詢時長），縮圖和標籤要一起更新
+
 ## CSS 規範
 
 - 先確認是否已有可重用的 base styles
