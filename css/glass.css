@@ -196,6 +196,18 @@ body > nav[style] > div { color: rgba(250,247,242,0.65) !important; }
   backdrop-filter: blur(16px);
 }
 
+/* 履歷檢核表的「完成進度」：捲動時吸附在導覽列下方的玻璃卡 */
+.progress-bar-wrap {
+  top: 76px;
+  padding: 0.9rem 1.4rem 1.1rem;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--glass-radius-sm);
+  box-shadow: var(--glass-shadow);
+}
+.progress-bar-wrap .progress-track { height: 6px; border-radius: 999px; background: rgba(139,111,71,0.16); }
+.progress-bar-wrap .progress-fill { border-radius: 999px; }
+.btn-reset { border-radius: 999px; background: var(--glass-solid); border-color: rgba(139,111,71,0.3); }
+
 /* ── 按鈕與標籤圓角，和卡片一致 ── */
 .btn-primary, .btn-cta, .btn-back, .cta-btn, .tool-cta,
 .fs-btn, .ws-btn, .ci-btn, .sg-btn-calc, .nav-btn { border-radius: 12px; }
