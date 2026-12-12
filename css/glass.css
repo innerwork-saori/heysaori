@@ -213,6 +213,7 @@ body > nav[style] > div { color: rgba(250,247,242,0.65) !important; }
 @media (max-width: 680px) {
   :root { --glass-radius: 16px; --glass-blur: blur(14px) saturate(1.2); }
   .hero > .hero-inner { max-width: min(100%, calc(100vw - 2rem)); }
+  .hero-title, .hero-title * { white-space: normal; }
 }
 
 /* ── 不支援 backdrop-filter、或使用者要求降低透明度：改成幾乎不透明 ── */
