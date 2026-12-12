@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>轉換期 4S 盤點 · Saori 謝孟娟</title>
-  <meta name="description" content="轉職、換角色、被裁員，心裡很慌卻說不出原因？花 5 分鐘回答 15 題，找出你現在最缺的那一塊，還有這週就能做的一件小事。">
+  <meta name="description" content="轉職、換角色、被裁員，心裡很慌卻說不出原因？花 5 分鐘回答 15 題，盤點目前最需要照顧的面向，找到這週可以採取的一個行動。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="shortcut icon" href="/favicon.ico?v=1" type="image/x-icon">
@@ -41,7 +41,7 @@
   </div>
   <div class="hero-inner">
     <div class="hero-label">by Saori · career transition</div>
-    <h1 class="hero-title">改變來了，<span class="fs-nowrap">你缺的是哪一塊？</span></h1>
+    <h1 class="hero-title">改變來了，<span class="fs-nowrap">現在可以先照顧哪一塊？</span></h1>
     <div class="hero-divider"></div>
     <p class="hero-desc">花 5 分鐘回答 15 題<br>找出讓你卡住的地方，還有這週就能做的一件小事</p>
   </div>
@@ -52,7 +52,7 @@
   <!-- ── 開始前 ── -->
   <section class="fs-panel" id="fs-home">
     <h2 class="fs-title">慌，不一定是能力不夠</h2>
-    <p class="fs-lead">把走過改變的你想成一張桌子，靠四隻腳撐著。只要有一隻短了，整張桌子就會晃。這份盤點幫你找出是哪一隻。</p>
+    <p class="fs-lead">把走過改變的你想成一張由四隻腳支撐的桌子。不同時候，四個面向帶給你的支持也會不同。這份盤點陪你看看，現在可以先從哪裡著手。</p>
 
     <ul class="fs-legs-intro">
       <li><span class="fs-intro-name">這件事本身</span><span class="fs-intro-text">是你選的還是突然來的？時機好不好？</span></li>
@@ -94,6 +94,24 @@
     <p class="fs-change-echo" id="fs-change-echo" hidden></p>
     <p class="fs-part" id="fs-result-label"></p>
     <div id="fs-weak" tabindex="-1"></div>
+
+    <section class="fs-priority" id="fs-priority" hidden aria-labelledby="fs-priority-title">
+      <h2 class="fs-subtitle" id="fs-priority-title">先從哪一塊開始？</h2>
+      <p class="fs-note">分數並列很常見。選一個此刻最想先處理的方向，我會依你的作答整理出本週行動。</p>
+      <div class="fs-priority-options" id="fs-priority-options" role="group" aria-label="選擇優先處理的面向"></div>
+    </section>
+
+    <section class="fs-plan" id="fs-plan" hidden aria-labelledby="fs-plan-title">
+      <p class="fs-part">你的 4S 本週行動單</p>
+      <h2 class="fs-plan-title" id="fs-plan-title"></h2>
+      <p class="fs-plan-context" id="fs-plan-context"></p>
+      <div class="fs-plan-grid">
+        <article><h3>要做什麼</h3><p id="fs-plan-action"></p></article>
+        <article><h3>何時做</h3><p id="fs-plan-when"></p></article>
+        <article><h3>完成的樣子</h3><p id="fs-plan-done"></p></article>
+      </div>
+      <p class="fs-plan-bridge" id="fs-plan-bridge"></p>
+    </section>
 
     <h3 class="fs-subtitle">你的四隻腳</h3>
     <p class="fs-note">每隻腳滿分 5 分，越長越穩。虛線是還沒補上的部分。</p>

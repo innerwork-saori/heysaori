@@ -44,13 +44,14 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-  " onmouseover="this.style.color='#d4a96a'" onmouseout="this.style.color='rgba(250,247,242,0.5)'">← 職涯探索工具</a>
-  <div style="
-    font-family: 'Noto Serif TC', serif;
-    font-size: 0.8rem;
-    color: rgba(250,247,242,0.35);
-    letter-spacing: 0.18em;
-  ">Agile Mindset 測驗</div>
+  " onmouseover="this.style.color='#d4a96a'" onmouseout="this.style.color='rgba(250,247,242,0.5)'" data-i18n="navBack">← 職涯探索工具</a>
+  <div class="nav-right">
+    <div class="nav-title" data-i18n="navTitle">Agile Mindset 測驗</div>
+    <div class="lang-switcher" role="group" aria-label="Language switcher">
+      <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
 </nav>
 
 <!-- ══════════ HEADER ══════════ -->
@@ -68,9 +69,9 @@
   </div>
   <div class="header-inner">
     <div class="header-eyebrow">Self-Discovery Tool</div>
-    <h1>Agile Mindset 測驗</h1>
+    <h1 data-i18n="heroTitle">Agile Mindset 測驗</h1>
     <div class="header-divider"></div>
-    <p>了解你現在的敏捷心態，找到成長的起點</p>
+    <p data-i18n="heroDesc">了解你現在的敏捷心態，找到成長的起點</p>
   </div>
 </div>
 
@@ -79,8 +80,8 @@
 <!-- LP-1: Why 區 -->
 <section class="lp-section lp-why">
   <div class="lp-container">
-    <h2 class="lp-section-title">為什麼要了解敏捷心態？</h2>
-    <div class="lp-why-content">
+    <h2 class="lp-section-title" data-i18n="whyTitle">為什麼要了解敏捷心態？</h2>
+    <div class="lp-why-content" data-i18n="whyBody">
       <p>敏捷不只是方法論，它是一種面對不確定性的心態系統。技術能力很重要，但真正拉開差距的往往是「你怎麼面對變化」——你願不願意在還不確定的時候先行動、失敗之後能多快站起來、以及能不能在照顧好自己的前提下持續前進。</p>
       <p>當你清楚自己在哪些構面已經夠敏捷、在哪些構面還有空間，你就能更有意識地練習，而不是靠直覺猜測自己哪裡需要成長。</p>
       <p>這份測驗不評判好壞，它幫你找到現在的位置，以及下一步可以往哪裡走。</p>
@@ -91,27 +92,27 @@
 <!-- LP-2: 五構面簡介區 -->
 <section class="lp-section lp-dimensions">
   <div class="lp-container">
-    <h2 class="lp-section-title">測驗涵蓋的五大構面</h2>
+    <h2 class="lp-section-title" data-i18n="dimTitle">測驗涵蓋的五大構面</h2>
     <div class="lp-dimensions-grid">
       <div class="lp-dimension-card">
-        <div class="lp-dimension-label">初學者心態</div>
-        <p class="lp-dimension-desc">好奇、承認不知道、樂於成為新手</p>
+        <div class="lp-dimension-label" data-i18n="dim1Label">初學者心態</div>
+        <p class="lp-dimension-desc" data-i18n="dim1Desc">好奇、承認不知道、樂於成為新手</p>
       </div>
       <div class="lp-dimension-card">
-        <div class="lp-dimension-label">行動導向</div>
-        <p class="lp-dimension-desc">小步試驗、迭代、敢先上線再優化</p>
+        <div class="lp-dimension-label" data-i18n="dim2Label">行動導向</div>
+        <p class="lp-dimension-desc" data-i18n="dim2Desc">小步試驗、迭代、敢先上線再優化</p>
       </div>
       <div class="lp-dimension-card">
-        <div class="lp-dimension-label">擁抱失敗</div>
-        <p class="lp-dimension-desc">把失敗當素材、從挫折快速提煉學習</p>
+        <div class="lp-dimension-label" data-i18n="dim3Label">擁抱失敗</div>
+        <p class="lp-dimension-desc" data-i18n="dim3Desc">把失敗當素材、從挫折快速提煉學習</p>
       </div>
       <div class="lp-dimension-card">
-        <div class="lp-dimension-label">同理與協作</div>
-        <p class="lp-dimension-desc">感受他人狀態、調整自己的做事方式</p>
+        <div class="lp-dimension-label" data-i18n="dim4Label">同理與協作</div>
+        <p class="lp-dimension-desc" data-i18n="dim4Desc">感受他人狀態、調整自己的做事方式</p>
       </div>
       <div class="lp-dimension-card">
-        <div class="lp-dimension-label">自我照顧</div>
-        <p class="lp-dimension-desc">不把自己操到爆，休息與邊界是敏捷的一部分</p>
+        <div class="lp-dimension-label" data-i18n="dim5Label">自我照顧</div>
+        <p class="lp-dimension-desc" data-i18n="dim5Desc">不把自己操到爆，休息與邊界是敏捷的一部分</p>
       </div>
     </div>
   </div>
@@ -120,8 +121,8 @@
 <!-- LP-3: 結果預覽區 -->
 <section class="lp-section lp-preview">
   <div class="lp-container">
-    <h2 class="lp-section-title">完成後你會看到什麼？</h2>
-    <ul class="lp-preview-list">
+    <h2 class="lp-section-title" data-i18n="previewTitle">完成後你會看到什麼？</h2>
+    <ul class="lp-preview-list" data-i18n="previewList">
       <li>整體敏捷心態分數（0–100）</li>
       <li>五大構面各自的分數與等級（建立中 / 穩定成長 / 敏捷強項）</li>
       <li>每個構面的個人化回饋文字</li>
@@ -133,14 +134,14 @@
 <!-- ══════════ SECTION 1: 開始畫面 ══════════ -->
 <div id="section-start" class="section section--active">
   <div class="start-card">
-    <h2>測驗說明</h2>
-    <p class="start-meta">共 15 道題目，約需 5 分鐘</p>
-    <ul class="start-tips">
+    <h2 data-i18n="startTitle">測驗說明</h2>
+    <p class="start-meta" data-i18n="startMeta">共 15 道題目，約需 5 分鐘</p>
+    <ul class="start-tips" data-i18n="startTips">
       <li>根據直覺作答，沒有標準答案</li>
       <li>每道題以 1–10 分作答（1 = 完全不同意，10 = 完全同意）</li>
       <li>完成後即時看到 5 大分類分數</li>
     </ul>
-    <button id="btn-start" class="btn-primary">開始測驗 →</button>
+    <button id="btn-start" class="btn-primary" data-i18n="startBtn">開始測驗 →</button>
   </div>
 </div>
 
@@ -164,18 +165,18 @@
       <p id="quiz-question-text" class="question-text"></p>
 
       <!-- 量表（1–10 單選） -->
-      <div id="quiz-scale" class="scale-group" role="group" aria-label="選擇分數 1 至 10">
+      <div id="quiz-scale" class="scale-group" role="group" aria-label="選擇分數 1 至 10" data-i18n-aria="scaleAria">
         <!-- 由 JS 動態產生 10 個按鈕 -->
       </div>
       <div class="scale-labels">
-        <span>完全不同意</span>
-        <span>完全同意</span>
+        <span data-i18n="scaleLow">完全不同意</span>
+        <span data-i18n="scaleHigh">完全同意</span>
       </div>
     </div>
 
     <!-- 底部導航 -->
     <div class="quiz-nav">
-      <button id="btn-prev-question" class="btn-secondary">← 上一題</button>
+      <button id="btn-prev-question" class="btn-secondary" data-i18n="prevBtn">← 上一題</button>
     </div>
   </div>
 </div>
@@ -197,8 +198,8 @@
 
     <!-- 行動按鈕 -->
     <div class="result-actions">
-      <button id="btn-restart" class="btn-secondary">重新測驗</button>
-      <a id="btn-contact" href="https://lin.ee/YVBqq6u" target="_blank" rel="noopener noreferrer" class="btn-primary">
+      <button id="btn-restart" class="btn-secondary" data-i18n="restartBtn">重新測驗</button>
+      <a id="btn-contact" href="booking.html" class="btn-primary" data-i18n="contactBtn">
         與 Saori 深聊 →
       </a>
     </div>
@@ -209,17 +210,17 @@
 <footer style="background:var(--ink);color:rgba(250,247,242,.55);padding:2.5rem 2rem;text-align:center;margin-top:4rem;font-size:.78rem;line-height:2;letter-spacing:.04em;">
   <div style="max-width:600px;margin:0 auto;">
     <div style="font-family:'Noto Serif TC',serif;font-size:1rem;font-weight:600;color:var(--paper);letter-spacing:.12em;margin-bottom:.4rem;">Saori</div>
-    <div style="color:var(--accent3);font-size:.72rem;letter-spacing:.18em;margin-bottom:1rem;">軟體工程師・系統分析師・生涯諮詢師</div>
+    <div style="color:var(--accent3);font-size:.72rem;letter-spacing:.18em;margin-bottom:1rem;" data-i18n="footerRole">軟體工程師・系統分析師・生涯諮詢師</div>
     <div style="width:32px;height:1px;background:rgba(250,247,242,.2);margin:.8rem auto;"></div>
     <div>
       <a href="https://heysaori.com/" target="_blank"
         style="color:rgba(250,247,242,.75);text-decoration:none;border-bottom:1px solid rgba(250,247,242,.25);padding-bottom:1px;font-family:'Noto Serif TC',serif;letter-spacing:.08em;"
         onmouseover="this.style.color='var(--accent3)';this.style.borderColor='var(--accent3)'"
-        onmouseout="this.style.color='rgba(250,247,242,.75)';this.style.borderColor='rgba(250,247,242,.25)'">
+        onmouseout="this.style.color='rgba(250,247,242,.75)';this.style.borderColor='rgba(250,247,242,.25)'" data-i18n="footerLink">
         人生探索手札 · heysaori.com
       </a>
     </div>
-    <div style="margin-top:1.2rem;font-size:.68rem;color:rgba(250,247,242,.3);">© Saori · Agile Mindset 測驗</div>
+    <div style="margin-top:1.2rem;font-size:.68rem;color:rgba(250,247,242,.3);" data-i18n="footerCopy">© Saori · Agile Mindset 測驗</div>
   </div>
 </footer>
 

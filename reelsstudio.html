@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reels Studio 短影音小幫手 · Saori 謝孟娟</title>
-  <meta name="description" content="讓 Claude 幫你把錄音、影片或一個想法，做成有字幕和插圖的 9:16 直式短影音，直接發在 IG Reels、TikTok 和 YouTube Shorts。">
+  <meta name="description" content="讓 Claude 幫你把錄音、影片或一個想法，做成有字幕和插圖的 9:16 直式短影音，直接發在 IG Reels、TikTok 和 YouTube Shorts；也能做成附字幕檔和章節的橫式 YouTube 長片。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="shortcut icon" href="/favicon.ico?v=1" type="image/x-icon">
@@ -26,7 +26,10 @@
 <!-- ══════════ NAV ══════════ -->
 <nav class="nav">
   <a href="tools.html" class="nav-back">AI 工具集</a>
-  <div class="nav-title">Reels Studio</div>
+  <div class="nav-right">
+    <div class="nav-title">Reels Studio</div>
+    <a href="https://github.com/innerwork-saori/ReelsStudio/releases/latest/download/ReelsStudio.zip" class="nav-apply" data-position="nav">免費下載</a>
+  </div>
 </nav>
 
 
@@ -40,14 +43,16 @@
     <p class="hero-desc">
       把一段錄音、一支影片，甚至一個還沒錄的想法<br>
       交給 Claude 做成有字幕和插圖的 9:16 直式短影音<br>
+      也能做成橫式的 YouTube 長片，附字幕檔和章節<br>
       不想錄音也行，做成純字卡影片<br>
       不用會剪片，也不用會寫程式，只要用說的
     </p>
     <div class="hero-actions">
-      <a href="https://forms.gle/gDGwyUAQWzeYzi2G6" class="btn-primary" target="_blank" rel="noopener">填表申請試用 →</a>
+      <a href="https://github.com/innerwork-saori/ReelsStudio/releases/latest/download/ReelsStudio.zip" class="btn-primary" data-position="top">免費下載 →</a>
       <a href="#examples" class="btn-ghost">先看範例影片</a>
     </div>
-    <div class="hero-meta">IG Reels · TikTok · YouTube Shorts　｜　v1.8.0</div>
+    <p class="hero-os-note">Windows、Mac 都能用・Mac 版試用中，安裝方式不同 → <a href="#start">看說明</a></p>
+    <div class="hero-meta">IG Reels · TikTok · YouTube Shorts · YouTube 長片　｜　第二版 v2.0.0</div>
   </div>
 </section>
 
@@ -64,14 +69,14 @@
 <!-- ══════════ INTRO ══════════ -->
 <section class="intro-section">
   <div class="section-eyebrow">what it is</div>
-  <h2 class="section-heading">長內容變短影音，整條流程交給 Claude</h2>
+  <h2 class="section-heading">長內容變短影音或 YouTube 長片，整條流程交給 Claude</h2>
   <p class="intro-body">
-    從聽打逐字稿、挑出精華片段、剪成影片，到寫好貼文文案，<br>
+    從聽打逐字稿、挑出精華片段、剪成影片，到寫好貼文文案或 YouTube 說明欄，<br>
     Reels Studio 把這些步驟串在一起，你只要確認和發布。
   </p>
   <div class="audience-box">
     <div class="audience-label">適合誰</div>
-    <p>經營 <strong>Podcast、訪談節目、講座、直播或個人品牌</strong>，想把長內容變成短影音、卻沒時間自己剪的創作者。</p>
+    <p>經營 <strong>Podcast、訪談節目、講座、直播或個人品牌</strong>，想把長內容變成短影音、同步上架 YouTube，卻沒時間自己剪的創作者。</p>
   </div>
 </section>
 
@@ -86,6 +91,10 @@
       <div class="prompt-card">
         <div class="prompt-have">一段很長的錄音或影片<span>Podcast、訪談、講座、直播</span></div>
         <div class="prompt-say">幫我把這個檔案做成 3 支 reels</div>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-have">一段錄音或影片，想上 YouTube<span>露臉影片或純錄音的 Podcast 都可以，還能接著做 Shorts</span></div>
+        <div class="prompt-say">幫我把這個檔案做成 YouTube 長片</div>
       </div>
       <div class="prompt-card">
         <div class="prompt-have">一支自己拍的口播或 vlog</div>
@@ -113,15 +122,32 @@
       <h3 class="console-title">桌面上的 Reels Studio 控制台</h3>
       <p class="console-lead">安裝後會多一個控制台，用點選就能：</p>
       <ul class="check-list">
+        <li>第一次打開先回答兩個問題：手上有什麼、做好要放哪裡，畫面就只留你的那一條路</li>
         <li>一步一步做影片：做完的步驟打勾，每一步只有一句要複製給 Claude 的話</li>
         <li>照片、影片、聲音各自選來源：用自己的、從免費圖庫找，或請 Claude 畫插圖；也可以不錄音</li>
         <li>設定風格的配色、字型和結尾卡（可以放自己的 logo），先看樣張再儲存</li>
-        <li>挑一種快速套版，或選「自由創作」，用自己的話描述想要的感覺，讓 Claude 每支自己設計</li>
-        <li>設定剪法：選影片類型（口播、動畫解說、Vlog）和節奏就好；想細調，再決定開頭標題卡、推近、效果和字卡要不要用</li>
+        <li>挑一種快速套版（新增「粉筆黑板」），或選「自由創作」，用自己的話描述想要的感覺，讓 Claude 每支自己設計</li>
+        <li>同一個風格，每支影片會自動換背景構圖、插圖畫法和質感（水彩、剪紙、網點、鉛筆），也會避開最近幾支用過的插圖，看得出是同一個頻道，但不會每支都長一樣</li>
+        <li>設定剪法：選影片類型（口播、動畫解說、Vlog）和節奏就好；想細調，再決定開頭標題卡、推近、效果和字卡要不要用；不開控制台，直接跟 Claude 說「節奏快一點」也可以</li>
         <li>挑選要剪的片段、播放成品、自己選封面、一鍵複製文案</li>
+        <li>做 YouTube 長片：先看剪輯計畫（章節、建議剪掉的重講），再播放橫式成品、選縮圖，一鍵複製標題、說明欄和章節</li>
         <li>看完影片覺得哪裡不對，點「推近太多」「字卡太少」「太趕」這類按鈕，複製一句話請 Claude 重剪</li>
         <li>卡住時看「常見問題」，有些答案可以一鍵跳到要改的地方</li>
       </ul>
+      <div class="console-shots">
+        <figure class="console-shot shot-steps">
+          <a href="images/reelsstudio-steps.webp" target="_blank" rel="noopener"><img src="images/reelsstudio-steps.webp" alt="控制台「做影片」畫面：步驟清單標出現在做到哪一步，下方是一句可以直接複製給 Claude 的話，和常用要求按鈕" width="1200" height="1049" loading="lazy"></a>
+          <figcaption>一步一步做：現在做到哪、要複製哪一句話，都寫在畫面上</figcaption>
+        </figure>
+        <figure class="console-shot shot-style">
+          <a href="images/reelsstudio-style.webp" target="_blank" rel="noopener"><img src="images/reelsstudio-style.webp" alt="控制台「設定」畫面：十種版面風格卡片，右側是選好後的樣張預覽" width="1200" height="612" loading="lazy"></a>
+          <figcaption>選版面風格，先看樣張再儲存</figcaption>
+        </figure>
+        <figure class="console-shot shot-review">
+          <a href="images/reelsstudio-review.webp" target="_blank" rel="noopener"><img src="images/reelsstudio-review.webp" alt="控制台的成品卡片：播放剪好的影片、選封面、看文案和一鍵複製" width="560" height="1643" loading="lazy"></a>
+          <figcaption>播放成品、選封面、複製文案</figcaption>
+        </figure>
+      </div>
       <p class="console-note">風格和剪法都有預設，不設定也能直接做影片。可以建立好幾套風格，經營多個帳號也能各自保持一致的視覺；配色有 30 多種可選，包含 24 種撞色。</p>
     </div>
   </div>
@@ -133,7 +159,7 @@
   <div class="section-inner">
     <div class="section-eyebrow">examples</div>
     <h2 class="section-heading">範例影片</h2>
-    <p class="section-lead">這兩支都是用 Reels Studio 做出來的 YouTube Shorts：</p>
+    <p class="section-lead">前兩支是用 Reels Studio 做出來的 YouTube Shorts，下面那支是橫式的 YouTube 長片：</p>
     <div class="video-grid">
       <div class="video-frame">
         <iframe src="https://www.youtube-nocookie.com/embed/dUlQOnkEBcA" title="Reels Studio 範例影片 1" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -142,9 +168,20 @@
         <iframe src="https://www.youtube-nocookie.com/embed/I-VEkYZTpO8" title="Reels Studio 範例影片 2" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
     </div>
+    <div class="video-grid">
+      <div class="video-frame wide">
+        <iframe src="https://www.youtube-nocookie.com/embed/irLY35xtOVc" title="Reels Studio YouTube 長片範例" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <div class="video-links">
       <a href="https://youtube.com/shorts/dUlQOnkEBcA" target="_blank" rel="noopener">在 YouTube 看範例 1 →</a>
       <a href="https://youtube.com/shorts/I-VEkYZTpO8" target="_blank" rel="noopener">在 YouTube 看範例 2 →</a>
+      <a href="https://youtu.be/irLY35xtOVc" target="_blank" rel="noopener">在 YouTube 看長片範例 →</a>
+      <a href="https://www.youtube.com/playlist?list=PLPXt7SqQmNYk" target="_blank" rel="noopener">看教學影片播放清單 →</a>
+    </div>
+    <div class="section-cta">
+      <p class="section-cta-text">想用自己的素材做一支看看？</p>
+      <a href="https://github.com/innerwork-saori/ReelsStudio/releases/latest/download/ReelsStudio.zip" class="btn-primary" data-position="examples">免費下載 →</a>
     </div>
   </div>
 </section>
@@ -163,37 +200,46 @@
       <li><span class="step-name">檢查發布</span>在控制台播放成品、複製文案，自己看過一遍再發</li>
     </ol>
     <p class="privacy-note">做純字卡影片時不用錄音，會跳過聽打和挑精華，直接從主題寫字卡開始。</p>
+    <p class="privacy-note">做 YouTube 長片時，「挑精華」換成剪輯計畫：Claude 列出章節、建議剪掉的重講和要放插圖的地方，你看過才開始剪。整支保留、剪成 16:9 橫式影片，附字幕檔（.srt）和說明欄用的章節時間碼，再寫好標題、說明欄、標籤和縮圖。長片算圖比較久，20 分鐘的影片大約 1–2 小時。</p>
     <p class="privacy-note">語音辨識在本機執行；逐字稿、文案和剪片時用來檢查畫面的截圖，則會在對話中交給 Claude 處理。</p>
+    <div class="section-cta">
+      <p class="section-cta-text">流程看起來可以？直接下載就能開始</p>
+      <a href="https://github.com/innerwork-saori/ReelsStudio/releases/latest/download/ReelsStudio.zip" class="btn-primary" data-position="how">免費下載 →</a>
+    </div>
   </div>
 </section>
 
 
 <!-- ══════════ GET STARTED ══════════ -->
-<section class="section">
+<section class="section" id="start">
   <div class="section-inner">
     <div class="section-eyebrow">get started</div>
     <h2 class="section-heading">如何開始使用</h2>
-    <p class="section-lead">先填表單索取下載連結，再準備好一台 Windows 電腦，三個步驟就能裝好。</p>
+    <p class="section-lead">直接下載，三個步驟就能裝好。Windows 和 Mac 都能用。</p>
 
     <div class="start-grid">
       <div class="start-card">
         <h3 class="start-title">需要什麼</h3>
         <ul class="check-list">
-          <li>Windows 電腦（Mac 還在試用階段：下載同一個 zip，在「① 先看我」選 Mac，請 Claude 幫你安裝）</li>
+          <li>Windows 電腦，或 Mac（macOS 11 以上，M 系列晶片）</li>
           <li>Claude 桌面 App，而且你的方案可以使用 Claude Code</li>
           <li>網路連線（安裝時會下載 Python 和套件）</li>
-          <li>C 槽至少空出 3 GB：Python 和套件約 0.4 GB、語音辨識模型約 1.6 GB；之後每支影片約 50–80 MB</li>
+          <li>硬碟至少空出 3 GB：Python 和套件約 0.4 GB、語音辨識模型約 1.6 GB；之後每支短片約 50–80 MB，20 分鐘的 YouTube 長片約 0.5 GB</li>
         </ul>
       </div>
       <div class="start-card">
         <h3 class="start-title">安裝步驟</h3>
         <ol class="install-list">
-          <li><a href="https://forms.gle/gDGwyUAQWzeYzi2G6" target="_blank" rel="noopener">填寫申請表單</a>，Saori 會把 ReelsStudio.zip 的下載連結提供給你</li>
-          <li>用收到的連結下載 ReelsStudio.zip，按右鍵 →「解壓縮全部」</li>
+          <li><a href="https://github.com/innerwork-saori/ReelsStudio/releases/latest/download/ReelsStudio.zip" data-position="steps">下載 ReelsStudio.zip</a>並解壓縮（Windows：右鍵 →「解壓縮全部」；Mac：直接雙擊）</li>
           <li>打開資料夾，先看「① 先看我」，再雙擊「② 雙擊安裝」，照畫面回答</li>
           <li>把 Claude 桌面 App 完全關掉再打開</li>
         </ol>
+        <div class="start-mac">
+          <h4 class="start-mac-title">用 Mac？</h4>
+          <p>Mac 版還在試用。下載同一個 zip，打開「① 先看我」並選 Mac，照著說明把一句話貼給 Claude，它會一步步幫你裝好。聽打、剪片、寫文案都能用；要更新時，回這裡重新下載就好。遇到問題歡迎截圖回報。</p>
+        </div>
         <p class="start-note">「① 先看我」是一份可以打勾的檢查表，從安裝、建立風格設定，一路帶你做完第一支影片。</p>
+        <p class="start-note">想在有新功能、新教學時收到通知？<a href="#subscribe" data-position="steps">訂閱教學信</a>。</p>
       </div>
     </div>
 
@@ -231,8 +277,12 @@
 <!-- ══════════ CTA ══════════ -->
 <div class="back-cta">
   <div class="back-cta-label">想試用看看？</div>
-  <div class="back-cta-text">填寫申請表單，送出後 Saori 會提供下載連結給你</div>
-  <a href="https://forms.gle/gDGwyUAQWzeYzi2G6" class="btn-primary" target="_blank" rel="noopener">填表申請試用 →</a>
+  <div class="back-cta-text">免費下載，不用填表。Windows、Mac 都能用（Mac 試用中）</div>
+  <a href="https://github.com/innerwork-saori/ReelsStudio/releases/latest/download/ReelsStudio.zip" class="btn-primary" data-position="bottom">免費下載 →</a>
+
+  <div class="subscribe" id="subscribe">
+    <iframe class="subscribe-frame" title="訂閱 Reels Studio 教學信" loading="lazy" src="https://a58d95e4.sibforms.com/v2/serve/MUIFAPS6oaYFO34wuKLSrG1oHRAR8PYQvyWn0HNDj5Td0vYO3M2TNWwKaCHVCD7u3_xTrQKUi2FzDMKHOjafDaaImKBfTmrgy86iDDhYigsbbzi59oL-vNxISxUI-wHoEyqHgWOeUzLr_1_ZuaGtzhteEeJA6tKU8Hfw1NYCb_67XAmvcK1SUDVg8egxtSqBixqJlH-FDdYWxJRA" frameborder="0" scrolling="auto"></iframe>
+  </div>
 </div>
 
 
@@ -249,14 +299,40 @@
 </footer>
 
 <script>
-  // GA：申請試用與看範例的點擊。position 用來分辨是哪一個連結：頁首按鈕、安裝步驟裡的文字連結、頁尾按鈕
+  // GA：下載、訂閱與看範例的點擊。position 來自每個連結的 data-position：
+  // nav（導覽列）、top（頁首）、examples（範例影片後）、how（流程後）、steps（安裝步驟）、bottom（頁尾）
   function track(name, params) {
     if (typeof gtag === 'function') gtag('event', name, params || {});
   }
-  var applyPositions = ['top', 'steps', 'bottom'];
-  document.querySelectorAll('a[href*="forms.gle"]').forEach(function (link, i) {
-    link.addEventListener('click', function () { track('reels_apply_click', { position: applyPositions[i] || 'other' }); });
+  document.querySelectorAll('a[href*="ReelsStudio.zip"]').forEach(function (link) {
+    link.addEventListener('click', function () { track('reels_download_click', { position: link.dataset.position || 'other' }); });
   });
+  document.querySelectorAll('a[href="#subscribe"]').forEach(function (link) {
+    link.addEventListener('click', function () { track('reels_subscribe_link_click', { position: link.dataset.position || 'other' }); });
+  });
+  // 訂閱表單在 iframe 裡（Brevo），沒辦法直接知道有沒有送出；
+  // 改記「點進表單」：焦點移到 iframe 時記一次（實際訂閱人數看 Brevo 名單）
+  var subFrame = document.querySelector('.subscribe-frame');
+  if (subFrame) {
+    var subTracked = false;
+    window.addEventListener('blur', function () {
+      if (!subTracked && document.activeElement === subFrame) {
+        subTracked = true;
+        track('reels_subscribe_form_focus');
+      }
+    });
+  }
+
+  // 導覽列的「申請試用」：捲過開頭區塊、頁首按鈕看不到之後才出現
+  var navApply = document.querySelector('.nav-apply');
+  var hero = document.querySelector('.hero');
+  if (navApply && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      navApply.classList.toggle('is-visible', !entries[0].isIntersecting);
+    }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
+  } else if (navApply) {
+    navApply.classList.add('is-visible');
+  }
   var exampleLink = document.querySelector('a.btn-ghost[href="#examples"]');
   if (exampleLink) exampleLink.addEventListener('click', function () { track('reels_view_examples'); });
 </script>

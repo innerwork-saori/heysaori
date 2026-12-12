@@ -1,5 +1,5 @@
 /* career-4s.css — 轉換期 4S 盤點（繼承 saori-base.css）
- * 整頁只用墨色與紙色；唯一的強調色留給結果頁「短掉的那隻腳」。
+ * 整頁只用墨色與紙色；唯一的強調色用來標示目前優先照顧的面向。
  * 結果圖是一張桌子：上面一條桌面，下面四隻腳，長度就是分數。
  */
 :root {
@@ -326,6 +326,27 @@
   line-height: 1.7;
   margin-top: 0.6rem;
 }
+.fs-priority { margin: 1.8rem 0; }
+.fs-priority-options { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+.fs-priority-options .is-selected { background: var(--ink); color: var(--paper); }
+.fs-plan {
+  margin: 2rem 0;
+  padding: 1.35rem;
+  background: var(--paper-warm);
+  border-top: 3px solid var(--accent1);
+}
+.fs-plan-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.35rem;
+  color: var(--ink);
+  margin: 0.25rem 0 0.5rem;
+}
+.fs-plan-context, .fs-plan-bridge { color: var(--text-mid); font-size: 0.95rem; line-height: 1.85; }
+.fs-plan-grid { display: grid; gap: 0.65rem; margin-top: 1.2rem; }
+.fs-plan-grid article { padding: 0.85rem 1rem; background: rgba(255,255,255,0.62); }
+.fs-plan-grid h3 { color: var(--accent1); font-size: 0.82rem; font-weight: 500; margin-bottom: 0.25rem; }
+.fs-plan-grid p { color: var(--ink); font-size: 0.95rem; line-height: 1.8; }
+.fs-plan-bridge { margin-top: 1rem; font-size: 0.86rem; }
 
 .fs-subtitle {
   font-family: 'Noto Serif TC', serif;
@@ -429,6 +450,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+@media (min-width: 560px) {
+  .fs-plan-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 420px) {

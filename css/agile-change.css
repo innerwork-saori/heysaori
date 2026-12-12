@@ -899,3 +899,52 @@ body {
     width: 100%;
   }
 }
+
+/* ── Nav: 語言切換（樣式沿用 Prompt 產生器的 .lang-switcher）── */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.8rem;
+  color: rgba(250, 247, 242, 0.35);
+  letter-spacing: 0.18em;
+}
+
+.lang-switcher {
+  display: flex;
+  border: 1px solid rgba(250, 247, 242, 0.25);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.lang-btn {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.68rem;
+  font-family: 'EB Garamond', serif;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border: none;
+  background: rgba(28, 26, 23, 0.7);
+  color: rgba(250, 247, 242, 0.5);
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang-btn:hover {
+  background: rgba(28, 26, 23, 0.9);
+  color: var(--accent3);
+}
+
+.lang-btn.active {
+  background: var(--accent1);
+  color: var(--paper);
+}
+
+@media (max-width: 480px) {
+  .nav-title {
+    display: none;
+  }
+}

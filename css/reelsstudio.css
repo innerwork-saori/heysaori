@@ -67,6 +67,15 @@
   opacity: 0;
   animation: fadeUp 0.9s 0.9s ease forwards;
 }
+.hero-os-note {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: rgba(250,247,242,0.55);
+  opacity: 0;
+  animation: fadeIn 0.9s 1s ease forwards;
+}
+.hero-os-note a { color: var(--accent3); }
 .hero-meta {
   margin-top: 1.8rem;
   font-family: 'EB Garamond', serif;
@@ -140,6 +149,41 @@
 .btn-ghost:hover {
   border-color: var(--accent3);
   color: var(--accent3);
+}
+
+/* ── APPLY CTAs（導覽列＋段落內） ── */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.nav-apply {
+  padding: 0.4rem 1rem;
+  background: var(--accent2);
+  color: var(--ink);
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s, background 0.3s;
+}
+.nav-apply.is-visible {
+  visibility: visible;
+  opacity: 1;
+}
+.nav-apply:hover { background: var(--accent3); }
+
+.section-cta {
+  margin-top: 2.8rem;
+  text-align: center;
+}
+.section-cta-text {
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  margin-bottom: 1rem;
 }
 
 /* ── SHARED SECTION ── */
@@ -270,6 +314,33 @@
   color: var(--text-mid);
   margin-bottom: 0.8rem;
 }
+.console-shots {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  grid-template-areas:
+    "steps review"
+    "style review";
+  gap: 1.4rem 1.6rem;
+  align-items: start;
+  margin-top: 1.6rem;
+}
+.shot-steps  { grid-area: steps; }
+.shot-style  { grid-area: style; }
+.shot-review { grid-area: review; }
+.console-shot { margin: 0; }
+.console-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--paper-mid);
+  border-radius: 6px;
+}
+.console-shot figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
 .console-note {
   margin-top: 1rem;
   font-size: 0.85rem;
@@ -306,6 +377,11 @@
   background: var(--ink);
   border: 1px solid var(--paper-mid);
 }
+.video-frame.wide {
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+}
+.video-grid + .video-grid { margin-top: 1.6rem; }
 .video-frame iframe {
   width: 100%;
   height: 100%;
@@ -406,6 +482,21 @@
 .install-list a {
   color: var(--accent1);
   font-weight: 500;
+}
+.start-mac {
+  margin-top: 1.2rem;
+  background: var(--paper-warm);
+  border-left: 3px solid var(--accent2);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.82rem;
+  color: var(--text-mid);
+}
+.start-mac-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent1);
+  margin-bottom: 0.3rem;
 }
 .start-note {
   margin-top: 1rem;
@@ -560,6 +651,42 @@ footer .footer-links a:hover { color: var(--accent3); }
   .start-grid { grid-template-columns: 1fr; }
   .video-grid { flex-direction: column; align-items: center; }
   .console-box { padding: 1.5rem 1.25rem; }
+  .console-shots { grid-template-columns: 1fr; grid-template-areas: "steps" "style" "review"; }
+  .shot-review { max-width: 240px; margin: 0 auto; }
+  /* 手機寬度不夠：按鈕出現時換掉右上角的標題 */
+  .nav-apply:not(.is-visible) { display: none; }
+  .nav-right:has(.nav-apply.is-visible) .nav-title { display: none; }
   .about-inner { grid-template-columns: 1fr; gap: 1.4rem; text-align: center; }
   .about-portrait { margin: 0 auto; }
 }
+
+/* 頁尾的訂閱教學信（Brevo 表單 iframe） */
+.subscribe {
+  max-width: 560px;
+  margin: 4rem auto 0;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(250,247,242,0.12);
+}
+.subscribe-label {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--paper, #faf7f2);
+  margin-bottom: 0.6rem;
+}
+.subscribe-text {
+  font-size: 0.86rem;
+  line-height: 1.9;
+  color: rgba(250,247,242,0.55);
+  margin-bottom: 1.4rem;
+}
+.subscribe-frame {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: 540px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 6px;
+}
+@media (max-width: 600px) { .subscribe-frame { height: 620px; } }

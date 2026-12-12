@@ -119,13 +119,224 @@
     }
   };
 
+  /* ════════════════════════════════════════════════════════════════
+     i18n — 英文版
+     中文是預設：靜態文字以 HTML 為準，測驗內容以 QUIZ_CONFIG 為準。
+     這裡只放英文。新增 / 修改中文文案時，記得同步這裡。
+     ════════════════════════════════════════════════════════════════ */
+  var LANG_STORAGE_KEY = 'agile_lang';
+
+  var EN = {
+    /* 靜態文字：對應 HTML 的 data-i18n key */
+    ui: {
+      pageTitle: 'Agile Mindset Quiz',
+      navBack: '← Career Tools',
+      navTitle: 'Agile Mindset Quiz',
+      heroTitle: 'Agile Mindset Quiz',
+      heroDesc: 'See where your agile mindset is today, and find where to grow next',
+      whyTitle: 'Why understand your agile mindset?',
+      whyBody:
+        '<p>Agile isn\'t just a methodology. It\'s a way of facing uncertainty. Technical skills matter, but what really sets people apart is how they respond to change: whether they\'re willing to act before everything is clear, how quickly they bounce back from failure, and whether they can keep moving forward while still taking care of themselves.</p>' +
+        '<p>Once you know which areas are already strong and which still have room to grow, you can practice on purpose instead of guessing.</p>' +
+        '<p>This quiz doesn\'t judge you. It shows where you are now, and where your next step could be.</p>',
+      dimTitle: 'The five dimensions',
+      dim1Label: 'Beginner Mindset',
+      dim1Desc: 'Curious, okay with not knowing, happy to be a beginner',
+      dim2Label: 'Action over Perfection',
+      dim2Desc: 'Small experiments, iteration, ship first and improve later',
+      dim3Label: 'Embracing Failure',
+      dim3Desc: 'Treat failure as material and pull lessons out of setbacks fast',
+      dim4Label: 'Empathy & Collaboration',
+      dim4Desc: 'Notice how others are doing and adjust how you work',
+      dim5Label: 'Self-Care',
+      dim5Desc: 'Don\'t run yourself into the ground. Rest and boundaries are part of being agile',
+      previewTitle: 'What you\'ll get',
+      previewList:
+        '<li>An overall agile mindset score (0–100)</li>' +
+        '<li>A score and level for each of the five dimensions (Emerging / Growing / Thriving)</li>' +
+        '<li>Personal feedback for each dimension</li>' +
+        '<li>Concrete next steps you can act on</li>',
+      startTitle: 'How it works',
+      startMeta: '15 questions, about 5 minutes',
+      startTips:
+        '<li>Go with your gut. There are no right answers</li>' +
+        '<li>Rate each statement from 1 to 10 (1 = strongly disagree, 10 = strongly agree)</li>' +
+        '<li>See your scores for all 5 dimensions right away</li>',
+      startBtn: 'Start the quiz →',
+      scaleLow: 'Strongly disagree',
+      scaleHigh: 'Strongly agree',
+      prevBtn: '← Previous',
+      restartBtn: 'Take it again',
+      contactBtn: 'Talk with Saori →',
+      footerRole: 'Software Engineer · Systems Analyst · Career Counselor',
+      footerLink: 'Life Exploration Notes · heysaori.com',
+      footerCopy: '© Saori · Agile Mindset Quiz',
+      /* aria-label（data-i18n-aria） */
+      scaleAria: 'Choose a score from 1 to 10'
+    },
+
+    /* JS 動態產生的文字 */
+    progress: function (n, total) { return 'Question ' + n + ' of ' + total; },
+    scoreAria: function (v) { return v + ' points'; },
+    resultError: 'Couldn\'t load your results. Please take the quiz again.',
+
+    levels: {
+      emerging: 'Emerging',
+      growing:  'Growing',
+      thriving: 'Thriving'
+    },
+
+    categories: {
+      'beginner-mindset':       'Beginner Mindset',
+      'action-over-perfection': 'Action over Perfection',
+      'failure-embracing':      'Embracing Failure',
+      'empathy-collaboration':  'Empathy & Collaboration',
+      'self-care':              'Self-Care'
+    },
+
+    questions: {
+      q1:  'When I\'m in unfamiliar territory, I can openly say, "I don\'t know this yet, but I\'m willing to learn."',
+      q2:  'When someone offers a new perspective, I usually get curious and ask more before pushing back.',
+      q3:  'I make time to try tools, skills, or topics I\'ve never touched before.',
+      q4:  'When an idea is about 70% ready, I\'m willing to put out a first version and improve it with feedback.',
+      q5:  'When requirements are fuzzy, I\'d rather build a simple, testable version than get stuck analyzing.',
+      q6:  'When I\'ve been procrastinating too long, I deliberately carve out a small task I can finish in a day or two.',
+      q7:  'When I fail at something important, I can move from self-blame to "what will I do differently next time" within a reasonable time.',
+      q8:  'I\'m willing to share my own mistakes and failures so others can learn from them too.',
+      q9:  'When a new approach doesn\'t work, I usually write down what I learned instead of pretending it never happened.',
+      q10: 'When someone on the team is struggling, I look for the pressure or context behind it, not just their performance.',
+      q11: 'When working with others, I ask what support or information they need to do their part well.',
+      q12: 'When conflict happens, I try to see it from the other person\'s side instead of only holding my own view.',
+      q13: 'When my workload gets too heavy, I adjust my pace instead of pushing through until I burn out.',
+      q14: 'I can accept that I\'ll have off days, without writing myself off because of how a few days went.',
+      q15: 'I deliberately make time for rest, exercise, or hobbies, and see it as a necessary investment in staying agile and creative.'
+    },
+
+    results: {
+      overall: {
+        emerging: { headline: 'Agile mindset: Emerging', body: 'You\'re laying the foundation, and this is the stage with the most room to grow. Every time you\'re willing to admit "I don\'t get this yet," real growth begins.' },
+        growing:  { headline: 'Agile mindset: Growing',  body: 'You\'ve taken in the core of agile thinking and can respond flexibly in most situations. Keep going deeper. There\'s still plenty of room for your impact to grow.' },
+        thriving: { headline: 'Agile mindset: Thriving', body: 'You don\'t just understand agile, you live it. You act amid uncertainty, learn from failure, and stay tuned in to others. That\'s hard to teach.' }
+      },
+      categories: {
+        'beginner-mindset': {
+          emerging: 'Admitting you don\'t know something still doesn\'t come easily. Next time, try saying "I haven\'t looked into this yet" and see where the conversation goes.',
+          growing:  'You can accept not knowing, though sometimes there\'s still some resistance. Practice making curiosity your first reaction to anything new.',
+          thriving: 'You genuinely enjoy being a beginner. That openness lets you learn from everyone and everything, and makes people want to share more with you.'
+        },
+        'action-over-perfection': {
+          emerging: 'You may be used to waiting until you feel ready. Try defining a "good enough to ship" bar, and start practicing with small things.',
+          growing:  'You know how to iterate, but sometimes you linger in analysis. Next time, set a timebox: build something testable within 48 hours.',
+          thriving: 'You treat action as a way to learn. That lets you iterate faster than most people and get real feedback sooner.'
+        },
+        'failure-embracing': {
+          emerging: 'Failure still stings. Try treating your next small mistake as experiment data: write it down instead of rushing to forget it.',
+          growing:  'You can look at failure rationally, but emotions still get stuck sometimes. Keep practicing separating "this didn\'t go well" from "I\'m not good enough."',
+          thriving: 'You see failure as material, not a verdict. That lets you take smarter risks, and makes the people around you feel safer trying too.'
+        },
+        'empathy-collaboration': {
+          emerging: 'There\'s room to grow in seeing things from others\' side. Before you make a judgment next time, ask: "What\'s their situation right now?"',
+          growing:  'You have empathy, but your own view sometimes comes out first. Try slowing down a beat: understand first, then respond.',
+          thriving: 'You pick up on what others can\'t put into words, and you know how to adjust yourself to help everyone move forward. That\'s the rarest skill in collaboration.'
+        },
+        'self-care': {
+          emerging: 'You may be used to pushing through instead of adjusting your pace. Next time you feel close to your limit, stop and ask: what do I need right now?',
+          growing:  'You know rest matters, but sometimes relaxing still feels like slacking off. Remember: a sustainable pace is the foundation of long-term agility.',
+          thriving: 'You treat taking care of yourself as system design. That keeps you clear-headed, creative, and steady for the long run, instead of burning out after a sprint.'
+        }
+      }
+    }
+  };
+
   /* ── 私有狀態 ─────────────────────────────────────────────────── */
   var state = {
     config: null,
     answers: {},          // { "q1": 7, "q2": 4, ... }
     currentIndex: 0,      // 目前顯示的題目索引（0–14）
-    phase: 'start'        // 'start' | 'quiz' | 'result'
+    phase: 'start',       // 'start' | 'quiz' | 'result'
+    lang: 'zh'            // 'zh' | 'en'
   };
+
+  function isEn() {
+    return state.lang === 'en';
+  }
+
+  /**
+   * getInitialLang()
+   * 網址 ?lang=en / ?lang=zh 優先（方便分享英文版連結），其次是上次的選擇，預設中文。
+   */
+  function getInitialLang() {
+    var match = /[?&]lang=(en|zh)\b/.exec(window.location.search);
+    if (match) return match[1];
+    try {
+      var saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === 'en' || saved === 'zh') return saved;
+    } catch (e) { /* localStorage 不可用時用預設 */ }
+    return 'zh';
+  }
+
+  /**
+   * applyStaticText(lang)
+   * 切換 data-i18n / data-i18n-aria 元素。中文原文第一次切換時從 HTML 存下來。
+   */
+  function applyStaticText(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      if (el.dataset.i18nZh === undefined) el.dataset.i18nZh = el.innerHTML;
+      var key = el.getAttribute('data-i18n');
+      if (lang === 'en' && EN.ui[key] !== undefined) {
+        el.innerHTML = EN.ui[key];
+      } else {
+        el.innerHTML = el.dataset.i18nZh;
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      if (el.dataset.i18nAriaZh === undefined) el.dataset.i18nAriaZh = el.getAttribute('aria-label') || '';
+      var key = el.getAttribute('data-i18n-aria');
+      el.setAttribute('aria-label', lang === 'en' && EN.ui[key] ? EN.ui[key] : el.dataset.i18nAriaZh);
+    });
+
+    if (document.documentElement.dataset.i18nTitleZh === undefined) {
+      document.documentElement.dataset.i18nTitleZh = document.title;
+    }
+    document.title = lang === 'en' ? EN.ui.pageTitle : document.documentElement.dataset.i18nTitleZh;
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-TW';
+
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      var active = btn.dataset.lang === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  /**
+   * setLang(lang)
+   * 切換語言，並重畫目前所在畫面（答題中 / 結果頁），答案不會被清掉。
+   */
+  function setLang(lang) {
+    state.lang = lang === 'en' ? 'en' : 'zh';
+    try { localStorage.setItem(LANG_STORAGE_KEY, state.lang); } catch (e) { /* ignore */ }
+    applyStaticText(state.lang);
+
+    if (state.phase === 'quiz') {
+      renderQuestion(state.currentIndex);
+    } else if (state.phase === 'result') {
+      renderResult(calculateResults(state.answers, state.config), { stay: true });
+    }
+  }
+
+  /* ── 依語言取文字的小工具 ───────────────────────────────────── */
+  function getQuestionText(question) {
+    return isEn() ? EN.questions[question.id] : question.text;
+  }
+
+  function getCategoryLabel(category) {
+    return isEn() ? EN.categories[category.id] : category.label;
+  }
+
+  function getProgressText(n, total) {
+    return isEn() ? EN.progress(n, total) : '第 ' + n + ' 題，共 ' + total + ' 題';
+  }
 
   /* ════════════════════════════════════════════════════════════════
      TASK 4.1 — 初始化（同步，直接使用內嵌 QUIZ_CONFIG）
@@ -190,7 +401,7 @@
   });
 
   function startQuiz() {
-    track('agile_start');
+    track('agile_start', { lang: state.lang });
     state.phase = 'quiz';
     state.currentIndex = 0;
     showSection('quiz');
@@ -229,16 +440,16 @@
 
     // Update question number text
     var numEl = document.getElementById('quiz-question-number');
-    if (numEl) numEl.textContent = '第 ' + (index + 1) + ' 題，共 ' + total + ' 題';
+    if (numEl) numEl.textContent = getProgressText(index + 1, total);
 
     // Update question text
     var textEl = document.getElementById('quiz-question-text');
-    if (textEl) textEl.textContent = question.text;
+    if (textEl) textEl.textContent = getQuestionText(question);
 
     // Update category badge
     var badgeEl = document.getElementById('quiz-category-label');
     if (badgeEl) {
-      badgeEl.textContent = category ? category.label : '';
+      badgeEl.textContent = category ? getCategoryLabel(category) : '';
     }
 
     // Update progress bar: width = completed questions / total
@@ -248,7 +459,7 @@
 
     // Update progress label
     var labelEl = document.getElementById('progress-label');
-    if (labelEl) labelEl.textContent = '第 ' + (index + 1) + ' 題，共 ' + total + ' 題';
+    if (labelEl) labelEl.textContent = getProgressText(index + 1, total);
 
     // Show/hide prev button
     var prevBtn = document.getElementById('btn-prev-question');
@@ -280,7 +491,7 @@
         btn.className = 'scale-btn';
         btn.textContent = value;
         btn.dataset.value = value;
-        btn.setAttribute('aria-label', value + ' 分');
+        btn.setAttribute('aria-label', isEn() ? EN.scoreAria(value) : value + ' 分');
         btn.setAttribute('aria-pressed', value === selectedValue ? 'true' : 'false');
 
         if (value === selectedValue) {
@@ -390,7 +601,7 @@
     var result = calculateResults(state.answers, config);
     state.phase = 'result';
     renderResult(result);
-    track('agile_complete', { level: result.overallLevel });
+    track('agile_complete', { level: result.overallLevel, lang: state.lang });
   }
 
   /**
@@ -412,11 +623,13 @@
       // catScore = (sum of 3 questions / 30) × 100, clamped [0, 100]
       var catScore = clamp(Math.round((catSum / 30) * 100 * 10) / 10, 0, 100);
       var catLevel = determineLevel(catScore, config.scoringRules.levels);
-      var catFeedback = config.results.categories[category.id][catLevel].feedback;
+      var catFeedback = isEn()
+        ? EN.results.categories[category.id][catLevel]
+        : config.results.categories[category.id][catLevel].feedback;
 
       categoryResults.push({
         id: category.id,
-        label: category.label,
+        label: getCategoryLabel(category),
         score: catScore,
         level: catLevel,
         feedback: catFeedback
@@ -426,7 +639,7 @@
     // overallScore = (sum of 15 questions / 150) × 100, clamped [0, 100]
     var overallScore = clamp(Math.round((totalSum / 150) * 100 * 10) / 10, 0, 100);
     var overallLevel = determineLevel(overallScore, config.scoringRules.levels);
-    var overallCopy = config.results.overall[overallLevel];
+    var overallCopy = isEn() ? EN.results.overall[overallLevel] : config.results.overall[overallLevel];
 
     return {
       overallScore: overallScore,
@@ -466,7 +679,7 @@
    * renderResult(result)
    * Validates result data, populates result section, then shows it.
    */
-  function renderResult(result) {
+  function renderResult(result, opts) {
     // Guard: validate required fields
     if (!result.headline || !result.body) {
       console.error('[AgileQuiz] renderResult: missing headline or body');
@@ -512,7 +725,8 @@
       }).join('\n');
     }
 
-    showSection('result');
+    // 切換語言時只換文字，不要跳回頁首
+    if (!(opts && opts.stay)) showSection('result');
   }
 
   /**
@@ -520,6 +734,7 @@
    * Returns the display label for a level id from config.
    */
   function getLevelLabel(levelId) {
+    if (isEn() && EN.levels[levelId]) return EN.levels[levelId];
     if (!state.config) return levelId;
     var levels = state.config.scoringRules.levels;
     for (var i = 0; i < levels.length; i++) {
@@ -535,7 +750,7 @@
   function showResultError() {
     var container = document.getElementById('result-categories');
     if (container) {
-      container.innerHTML = '<p style="color:var(--accent1);text-align:center;padding:2rem 0;">結果載入失敗，請重新作答。</p>';
+      container.innerHTML = '<p style="color:var(--accent1);text-align:center;padding:2rem 0;">' + (isEn() ? EN.resultError : '結果載入失敗，請重新作答。') + '</p>';
     }
     showSection('result');
   }
@@ -572,7 +787,14 @@
       });
     }
 
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setLang(btn.dataset.lang);
+      });
+    });
+
     initQuiz();
+    setLang(getInitialLang());
   });
 
 })();
