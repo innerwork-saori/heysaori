@@ -1,0 +1,224 @@
+/* ══════════════════════════════════════════════════════════════
+   磨砂玻璃卡片 (frosted glass) — 全站共用的最後一層樣式
+   - 每頁最後載入，且用 media="screen"，列印 / PDF 維持原本樣式
+   - 只處理外觀（背景、邊框、圓角、陰影、少量間距），不含頁面邏輯
+   - ai_mage_rpg_lineage.html 為獨立風格，不引用本檔
+   新頁面要用玻璃卡片：引用本檔後，把 class 加進下方「淺色玻璃」清單即可
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --glass-bg: linear-gradient(135deg, rgba(255,253,249,0.78), rgba(255,250,242,0.5));
+  --glass-solid: rgba(255,253,249,0.76);
+  --glass-line: rgba(255,255,255,0.85);
+  --glass-shadow: 0 16px 40px rgba(90,70,40,0.11), inset 0 1px 0 rgba(255,255,255,0.9);
+  --glass-blur: blur(22px) saturate(1.25);
+
+  --glass-dark-bg: linear-gradient(135deg, rgba(250,247,242,0.13), rgba(250,247,242,0.05));
+  --glass-dark-line: rgba(250,247,242,0.2);
+  --glass-dark-shadow: 0 24px 60px rgba(0,0,0,0.35), inset 0 1px 0 rgba(250,247,242,0.16);
+
+  --glass-radius: 20px;
+  --glass-radius-sm: 14px;
+
+  --orb-gold: rgba(212,169,106,0.42);
+  --orb-clay: rgba(196,133,98,0.3);
+}
+
+/* ── 背景光球：玻璃後面要有東西，磨砂才看得出來 ── */
+body { background: #f3ecdf; }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 92% 30%, var(--orb-gold) 0 clamp(90px, 13vw, 200px), transparent calc(clamp(90px, 13vw, 200px) + 1px)),
+    radial-gradient(circle at 10% 82%, var(--orb-clay) 0 clamp(80px, 11vw, 170px), transparent calc(clamp(80px, 11vw, 170px) + 1px));
+}
+
+/* 深色區塊的光球 */
+.hero-bg::after,
+.header-bg::after,
+.profile-bg::after,
+.cta-bg::after,
+.audience-section::before,
+.hero:not(:has(> .hero-bg))::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 78% 38%, rgba(212,169,106,0.46) 0 clamp(80px, 12vw, 180px), transparent calc(clamp(80px, 12vw, 180px) + 1px)),
+    radial-gradient(circle at 18% 88%, rgba(150,82,52,0.5) 0 clamp(60px, 9vw, 130px), transparent calc(clamp(60px, 9vw, 130px) + 1px));
+}
+.hero:not(:has(> .hero-bg)),
+.audience-section { position: relative; overflow: hidden; }
+.hero:not(:has(> .hero-bg)) > *,
+.audience-inner { position: relative; z-index: 1; }
+
+/* 淺底色區塊改半透明，讓光球透出來 */
+.expertise-section,
+.section.gray,
+.section-warm,
+.about-strip,
+.lp-cta { background: rgba(255,252,246,0.35); }
+
+/* ── 深色玻璃 ── */
+.hero-inner,
+.header-inner,
+.profile-inner,
+.hero > .container,
+.cta-inner,
+.audience-card {
+  background: var(--glass-dark-bg);
+  border: 1px solid var(--glass-dark-line);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-dark-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.hero-inner,
+.header-inner,
+.hero > .container,
+.cta-inner { padding: clamp(2rem, 5vw, 3.5rem) clamp(1.4rem, 4vw, 3rem); }
+.profile-inner { padding: 2.2rem 1.5rem; }
+.cta-inner { max-width: 720px; margin: 0 auto; }
+.hero-desc,
+.hero p,
+.header p,
+.profile-bio,
+.cta-sub { color: rgba(250,247,242,0.78); }
+
+/* ── 淺色玻璃 ── */
+.about-sidebar, .about-body, .expertise-card, .exp-grid > div,
+.about-inner, .intro-section, .tool-item,
+.problem-card, .outcome-item, .flow, .tool-card, .faq-list,
+.start-card, .question-card, .category-card, .lp-dimension-card,
+.fs-panel, .ws-panel, .ci-panel,
+.quick-section, .cl-section, .closing-note,
+.form-block, .intro-note, .example-prompt-section,
+.prompt-card, .console-box, .audience-box, .notice-box,
+.sg-form, .sg-results,
+.link-card, .task, .visit-option, .drink-item, .donate-card,
+.newsletter-points li, .newsletter-form,
+.lv-before-start, .welcome-panel,
+.reason-card, .sat-card, .reflection-card, .job-card,
+.insight-card, .summary-item, .job-summary-card, .strength-item,
+.export-bar, .name-input-block,
+.wanan-card, .sheet {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* 較小的卡片用較小圓角 */
+.link-card, .task, .visit-option, .drink-item, .donate-card,
+.newsletter-points li, .newsletter-form,
+.outcome-item, .lp-dimension-card, .insight-card, .summary-item,
+.job-summary-card, .strength-item, .export-bar, .name-input-block,
+.intro-note, .example-prompt-section, .audience-box, .notice-box {
+  border-radius: var(--glass-radius-sm);
+}
+
+/* 一頁幾十張的小卡：只做半透明，不加 blur，避免手機捲動卡頓 */
+.val-card, .comp-card, .step2-sel-card, .ci-job, .more-block {
+  background: var(--glass-solid);
+  border-color: var(--glass-line);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(90,70,40,0.07);
+}
+.val-card::before, .comp-card::before { border-radius: 12px 0 0 12px; }
+
+/* 原本沒有卡片外框的區塊，補上內距 */
+.about-sidebar, .exp-grid > div { padding: 1.8rem 1.6rem; }
+.about-body, .about-inner { padding: clamp(1.6rem, 4vw, 2.6rem); }
+.fs-panel, .ws-panel, .ci-panel, .cl-section,
+.form-block, .sg-results { padding: clamp(1.3rem, 4vw, 2.4rem); }
+.form-block { margin-bottom: 1.8rem; }
+.intro-section { padding: clamp(2rem, 5vw, 3.5rem) clamp(1.3rem, 4vw, 3rem); width: calc(100% - 2rem); margin: 4rem auto 2rem; }
+
+.intro-divider { display: none; } /* 已有卡片邊界，不需要裝飾線 */
+.cl-checkbox { border-color: var(--accent2); background: rgba(255,255,255,0.7); }
+
+/* ── 重點標示的左側色條 ── */
+.intro-note, .audience-box { border-left: 3px solid var(--accent3); }
+.notice-box { border-left: 3px solid var(--accent-rose); }
+.about-quote { background: rgba(255,255,255,0.5); border-radius: 0 12px 12px 0; }
+
+/* ── 格線式清單改成分開的卡片 ── */
+.audience-grid, .problem-cards, .panels-grid {
+  gap: 1.2rem;
+  background: none;
+  border: 0;
+}
+.tool-list { border-top: 0; display: grid; gap: 1rem; }
+.tool-item { overflow: hidden; }
+.flow, .faq-list { overflow: hidden; }
+.flow .flow-step, .faq-list .faq-item { background: transparent; border-color: rgba(139,111,71,0.14); }
+
+/* hover / 展開 */
+.audience-card:hover { background: linear-gradient(135deg, rgba(250,247,242,0.18), rgba(250,247,242,0.08)); }
+.problem-card:hover, .welcome-panel:hover,
+.tool-item[open],
+.link-card:hover, .link-card:focus-visible { background: rgba(255,253,249,0.82); }
+.tool-item:not([open]) .tool-summary:hover { background: rgba(255,255,255,0.4); }
+.audience-num { color: var(--accent3); font-style: italic; }
+.audience-desc { color: rgba(250,247,242,0.75); }
+
+/* ── 保留原有狀態色（避免被上面的玻璃底蓋掉） ── */
+.link-card--primary { background: rgba(28,26,23,0.88); border-color: rgba(250,247,242,0.2); }
+.link-card--primary:hover, .link-card--primary:focus-visible { background: var(--ink-soft); }
+.drink-item.is-selected { border-color: var(--accent2); }
+.category-card--growing { background: rgba(237,231,218,0.72); }
+.category-card--thriving { background: rgba(226,206,176,0.62); }
+.name-input-block.error { border-color: var(--accent); }
+.job-summary-card { border-left: 4px solid var(--accent4); }
+.donate-total, .countdown-question { background: rgba(28,26,23,0.88); border-radius: var(--glass-radius-sm); }
+
+/* ── 導覽列與固定列 ── */
+.nav,
+body > nav[style] {
+  background: rgba(28,26,23,0.86) !important; /* 部分頁面的 nav 是 inline style */
+  -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+  backdrop-filter: blur(18px) saturate(1.2) !important;
+}
+.nav-back { color: rgba(250,247,242,0.82); }
+.nav-title { color: rgba(250,247,242,0.65); }
+body > nav[style] > a { color: rgba(250,247,242,0.82) !important; }
+body > nav[style] > a:hover { color: #d4a96a !important; }
+body > nav[style] > div { color: rgba(250,247,242,0.65) !important; }
+.progress-bar-wrap, .progress-bar.visible {
+  background: rgba(250,245,236,0.82);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* ── 按鈕與標籤圓角，和卡片一致 ── */
+.btn-primary, .btn-cta, .btn-back, .cta-btn, .tool-cta,
+.fs-btn, .ws-btn, .ci-btn, .sg-btn-calc, .nav-btn { border-radius: 12px; }
+.hero-cta .btn-primary { background: var(--accent3); color: var(--ink); }
+.hero-cta .btn-primary:hover { background: var(--accent2); }
+.role-tag {
+  border-radius: 999px;
+  background: rgba(250,247,242,0.1);
+  border-color: rgba(250,247,242,0.25);
+  color: rgba(250,247,242,0.85);
+}
+.tag-chip, .tool-tag, .field-pill, .badge { border-radius: 999px; }
+
+/* ── 手機：縮小圓角與模糊，減輕 GPU 負擔 ── */
+@media (max-width: 680px) {
+  :root { --glass-radius: 16px; --glass-blur: blur(14px) saturate(1.2); }
+  .hero > .hero-inner { max-width: min(100%, calc(100vw - 2rem)); }
+}
+
+/* ── 不支援 backdrop-filter、或使用者要求降低透明度：改成幾乎不透明 ── */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-bg: rgba(255,252,246,0.94); --glass-dark-bg: rgba(46,43,38,0.94); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-bg: #fffcf6; --glass-solid: #fffcf6; --glass-dark-bg: #2e2b26; --glass-blur: none; }
+}
