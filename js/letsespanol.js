@@ -122,7 +122,7 @@ function initQuiz() {
   showQuestion(false);
 }
 
-// GA：data-track 是點了什麼（app、github、guide、issues），data-position 是在頁面哪裡
+// GA：data-track 是點了什麼（app、github、guide、issues、contact），data-position 是在頁面哪裡
 document.querySelectorAll('[data-track]').forEach((link) => {
   link.addEventListener('click', () => {
     track(`letsespanol_${link.dataset.track}_click`, { position: link.dataset.position });
