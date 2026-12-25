@@ -1,4 +1,4 @@
-// 介紹頁的三題小測驗，題目取自 LetsEspanol 的範例作業
+// 介紹頁的三題小測驗，題目取自 LetsEspañol 的範例作業
 const QUESTIONS = [
   {
     prompt: '—¿Quedamos a las ocho? —___, nos vemos allí.',
@@ -101,7 +101,7 @@ function initQuiz() {
     count.textContent = '完成';
     const title = el('p', 'quiz-end', `答對 ${score} 題，共 ${QUESTIONS.length} 題`);
     title.tabIndex = -1;
-    const text = el('p', 'quiz-hint', '在 LetsEspanol，答錯的題目隔天會再出現，直到你記住。範例裡還有填空、動詞變化、造句和口說。');
+    const text = el('p', 'quiz-hint', '在 LetsEspañol，答錯的題目隔天會再出現，直到你記住。範例裡還有填空、動詞變化、造句和口說。');
     const demo = el('a', 'btn btn-main', '用範例試用');
     demo.href = 'https://letsespanol.heysaori.com/';
     demo.target = '_blank';
