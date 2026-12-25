@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LetsEspanol 每天 15 分鐘西班牙文 · Saori 謝孟娟</title>
+  <meta name="description" content="開源的西班牙文練習網站：AI 依你的程度每天出題，教西班牙本土說法，學習紀錄存在你自己的 Dropbox。可以免費架設自己的一份。">
+  <!-- 社群分享預覽（Threads / FB / LINE） -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hey Saori">
+  <meta property="og:url" content="https://lab.heysaori.com/letsespanol.html">
+  <meta property="og:title" content="LetsEspanol 每天 15 分鐘西班牙文 · Saori 謝孟娟">
+  <meta property="og:description" content="開源的西班牙文練習網站：AI 依你的程度每天出題，教西班牙本土說法，學習紀錄存在你自己的 Dropbox。可以免費架設自己的一份。">
+  <meta property="og:image" content="https://lab.heysaori.com/images/og-letsespanol.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LetsEspanol，每天 15 分鐘，跟西班牙人聊起來">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="shortcut icon" href="/favicon.ico?v=1" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Federo&family=Alegreya+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/saori-base.css">
+  <link rel="stylesheet" href="css/letsespanol.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JZJ4RQTVK1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JZJ4RQTVK1');
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="links.html" class="nav-back">Saori 的所有連結</a>
+  <a href="https://github.com/innerwork-saori/LetsEspanol" class="nav-github" target="_blank" rel="noopener" data-track="github" data-position="nav">GitHub</a>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <div class="street" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>LetsEspanol</h1>
+      <p class="hero-tagline">每天 15 分鐘，跟西班牙人聊起來</p>
+      <p class="hero-desc">AI 依照你的程度出題，教的是西班牙本土的說法。整個專案開源，你可以免費架一份自己的，改成你想要的樣子。</p>
+      <div class="actions">
+        <a href="https://letsespanol.heysaori.com/" class="btn btn-main" target="_blank" rel="noopener" data-track="demo" data-position="top">用範例試用</a>
+        <a href="https://github.com/innerwork-saori/LetsEspanol" class="btn" target="_blank" rel="noopener" data-track="github" data-position="top">到 GitHub 看原始碼</a>
+      </div>
+      <p class="actions-note">試用不需要帳號，打開後按「先用範例試用」。</p>
+    </div>
+
+    <!-- 題目來自 LetsEspanol 的範例作業，內容在 js/letsespanol.js -->
+    <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+      <div class="quiz-top">
+        <h2 id="quiz-title">先練三題</h2>
+        <span class="quiz-count" id="quiz-count"></span>
+      </div>
+      <div id="quiz-body">
+        <p>這裡需要開啟 JavaScript 才能作答。</p>
+      </div>
+    </section>
+  </div>
+</header>
+
+<main>
+
+  <!-- ══════════ 每天怎麼練 ══════════ -->
+  <section class="section">
+    <div class="wrap">
+      <h2>一天的練習長這樣</h2>
+      <ol class="day">
+        <li>
+          <span class="day-time">早上 6 點</span>
+          <h3>AI 批改、出題</h3>
+          <p>看完你昨天的作答，批改造句，再依答對率調整難度，出今天的作業。</p>
+        </li>
+        <li>
+          <span class="day-time">約 4 分鐘</span>
+          <h3>複習</h3>
+          <p>答錯的隔天再考。答對的慢慢拉長，最久 60 天後才再出現。</p>
+        </li>
+        <li>
+          <span class="day-time">約 4 分鐘</span>
+          <h3>學新的</h3>
+          <p>5 個新單字、1 個動詞，再用它們造一兩個句子。</p>
+        </li>
+        <li>
+          <span class="day-time">約 5 分鐘</span>
+          <h3>開口說</h3>
+          <p>複製當天的提示詞，貼到你的 AI，用語音聊今天的主題。</p>
+        </li>
+      </ol>
+      <p class="after-day">第一次使用會先做 15 題的程度測驗（A1～B1）。做完還想練，一天最多可以做 3 份。漏掉的作業不會累積。</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 資料是你的 ══════════ -->
+  <section class="section section-light">
+    <div class="wrap file-grid">
+      <div>
+        <h2>學過的東西，都是你的檔案</h2>
+        <p>作業、單字和批改都是 Markdown 文字檔，存在你自己的 Dropbox。用 Obsidian 或記事本就能打開。哪天不用這個網站了，筆記還在。</p>
+        <p>網站沒有伺服器，不會把你的資料傳給我。它只讀寫得到自己的專用資料夾，看不到你 Dropbox 裡的其他檔案。</p>
+      </div>
+      <figure class="file">
+        <figcaption>作業檔的其中一段</figcaption>
+<pre><code>## 單字
+
+### la caña
+- 意思: 小杯生啤酒
+- 例句: Ponme una caña, por favor.
+- 例句翻譯: 請給我一杯生啤酒。
+
+## 動詞
+
+### pedir
+- 意思: 點（餐）、請求
+- 重點: 字根的 e 變成 i，只有
+  nosotros 和 vosotros 不變。</code></pre>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ══════════ 架設 ══════════ -->
+  <section class="section" id="start">
+    <div class="wrap">
+      <h2>架一份自己的</h2>
+      <p class="lead">不用寫程式，照著教學按就可以。每個人用自己的網址和 Dropbox，彼此不相通。</p>
+
+      <div class="start-grid">
+        <ol class="steps">
+          <li>
+            <h3>複製專案，打開網站</h3>
+            <p>在 GitHub 把專案 Fork 到你的帳號，刪掉裡面的 <code>CNAME</code> 檔（那是我的網址），再到 Settings 開啟 Pages。</p>
+          </li>
+          <li>
+            <h3>連上你的 Dropbox</h3>
+            <p>建立一個免費的 Dropbox App，把 App key 和 App 名稱填進 <code>js/config.js</code>。</p>
+          </li>
+          <li>
+            <h3>做程度測驗</h3>
+            <p>登入後做 15 題，把提示詞貼給 AI 批改，當天就有第一份作業。</p>
+          </li>
+          <li>
+            <h3>設定每天出題</h3>
+            <p>網站會給你排程用的提示詞，貼給 Claude，之後每天早上自動出題。</p>
+          </li>
+        </ol>
+        <aside class="needs">
+          <h3>需要準備</h3>
+          <ul>
+            <li>GitHub 帳號</li>
+            <li>Dropbox 帳號</li>
+            <li>能連接 Dropbox 的 AI。教學用 Claude 示範，每天自動出題需要付費方案。</li>
+          </ul>
+          <p>沒有付費方案也能用：想練的時候，再請 AI 出一份。</p>
+        </aside>
+      </div>
+      <a href="https://github.com/innerwork-saori/LetsEspanol/blob/main/docs/%E5%AE%89%E8%A3%9D%E6%95%99%E5%AD%B8.md" class="btn btn-main" target="_blank" rel="noopener" data-track="guide" data-position="start">看完整安裝教學</a>
+    </div>
+  </section>
+
+  <!-- ══════════ 開源 ══════════ -->
+  <section class="section section-light">
+    <div class="wrap">
+      <h2>拿去用，也拿去改</h2>
+      <p class="lead">採 MIT 授權，可以自由使用、修改和散布，保留版權聲明就好。網站是純 HTML 和 JavaScript，不用安裝套件。</p>
+      <dl class="changes">
+        <div>
+          <dt>換主題、每天的單字數</dt>
+          <dd>改 Dropbox 裡的 <code>設定.md</code></dd>
+        </div>
+        <div>
+          <dt>換題型比例、批改語氣</dt>
+          <dd>改 Dropbox 裡的 <code>出題規則.md</code>，用中文寫就行</dd>
+        </div>
+        <div>
+          <dt>改學其他語言</dt>
+          <dd>改出題規則、朗讀語音和人稱，教學裡有列出檔案</dd>
+        </div>
+      </dl>
+
+      <div class="notice">
+        <h3>使用前要知道</h3>
+        <ul>
+          <li>專案剛起步，每天自動批改和週報還在實測，可能會遇到問題。</li>
+          <li>題目和批改由 AI 產生，可能有錯。覺得怪的地方，請再查證。</li>
+          <li>網站只看得到自己的資料夾，但你連接 Dropbox 的 AI 可能看得到更多，授權前請留意。</li>
+        </ul>
+        <p>遇到問題或有想法，歡迎<a href="https://github.com/innerwork-saori/LetsEspanol/issues" target="_blank" rel="noopener" data-track="issues" data-position="notice">到 GitHub 告訴我</a>。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="street" aria-hidden="true"></div>
+  <div class="wrap">
+    <p>由 Saori 謝孟娟製作。軟體工程師，也是生涯諮詢師。</p>
+    <p><a href="https://heysaori.com/aboutsaori/">認識 Saori</a><a href="links.html">所有連結</a><a href="donate.html">請 Saori 喝杯飲料</a></p>
+  </div>
+</footer>
+
+<script src="js/letsespanol.js"></script>
+</body>
+</html>

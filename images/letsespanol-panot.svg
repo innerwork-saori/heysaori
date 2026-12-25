@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 80 80" width="80" height="80">
+  <!-- 巴塞隆納之花：四個花瓣在斜角，凹處和花心的圓環相連。光從右下來，影子落在凸起線條的左上 -->
+  <defs>
+    <g id="flor" fill="none" stroke-linejoin="round">
+      <path d="M-16.1 0A13.3 13.3 0 1 1 0-16.1A13.3 13.3 0 1 1 16.1 0A13.3 13.3 0 1 1 0 16.1A13.3 13.3 0 1 1-16.1 0Z"/>
+      <circle r="12.3"/>
+    </g>
+  </defs>
+  <rect width="80" height="80" fill="#d6ecd4"/>
+  <rect x="1.2" y="1.2" width="77.6" height="77.6" fill="#8a9a89"/>
+  <rect x="1.2" y="1.2" width="77.6" height="75.8" fill="#b7c8b5"/>
+  <use href="#flor" xlink:href="#flor" transform="translate(38.4 38.2)" stroke="#82937f" stroke-width="4.2"/>
+  <use href="#flor" xlink:href="#flor" transform="translate(40 40)" stroke="#d6f0d4" stroke-width="4.2"/>
+</svg>

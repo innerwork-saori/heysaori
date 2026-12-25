@@ -1,0 +1,179 @@
+/* LetsEspanol 介紹頁：沿用 saori-base 的 reset 和 nav，配色與字體跟 LetsEspanol 網站一致 */
+:root {
+  --glaze: #fafcf9;
+  --wall: #e4f1e2;
+  --plum: #875c74;
+  --plum-dark: #6f4a5f;
+  --plum-ink: #3f2f3a;
+  --plum-soft: #54414e;
+  --line: #a790a5;
+  --cement: #b7c8b5;
+  --good: #2b5a2c;
+  --good-bg: #c5ebc3;
+  --bad: #9a2f1c;
+  --bad-bg: #f8ddd0;
+  --title: 'Federo', 'Noto Sans TC', sans-serif;
+  --es: 'Alegreya Sans', 'Noto Sans TC', sans-serif;
+}
+
+body { background: var(--wall); color: var(--plum-ink); font-weight: 400; line-height: 1.75; }
+a { color: var(--plum); text-underline-offset: 0.25em; }
+:focus-visible { outline: 3px solid #d99a2b; outline-offset: 2px; }
+code { font-family: Consolas, Menlo, 'Noto Sans TC', monospace; font-size: 0.92em; }
+
+.wrap { max-width: 66rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ── Nav ── */
+.nav { padding: 0.6rem 1.5rem; background: var(--plum-ink); backdrop-filter: none; }
+.nav-back,
+.nav-github {
+  display: flex; align-items: center;
+  min-height: 2.75rem;
+  font: 500 0.95rem 'Noto Sans TC', sans-serif;
+  letter-spacing: 0;
+  color: var(--glaze);
+}
+.nav-github { text-decoration: underline; }
+.nav-back:hover,
+.nav-github:hover { color: var(--good-bg); }
+
+/* ── 巴塞隆納的四瓣花人行道磚 ── */
+.street {
+  height: 9rem;
+  background: var(--cement) url("../images/letsespanol-panot.svg") center bottom / 4.5rem;
+  border-bottom: 6px solid var(--line);
+}
+
+/* ── Hero ── */
+.hero { padding-top: 4rem; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  gap: 3.5rem;
+  align-items: start;
+  padding-bottom: 1.5rem;
+}
+.hero-text { padding-top: 2.5rem; }
+.hero h1 { font: 400 clamp(3rem, 7.5vw, 5rem)/1.05 var(--title); color: var(--plum); }
+.hero-tagline { margin-top: 0.75rem; font-size: 1.35rem; font-weight: 700; line-height: 1.5; }
+.hero-desc { margin-top: 1rem; max-width: 30em; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.actions-note { margin-top: 0.75rem; font-size: 0.92rem; color: var(--plum-soft); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.25rem; padding: 0.6rem 1.4rem;
+  border: 2px solid var(--plum); border-radius: 6px;
+  background: var(--glaze); color: var(--plum);
+  font: 700 1rem 'Noto Sans TC', sans-serif;
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--good-bg); }
+.btn-main { background: var(--plum); color: #fff; }
+.btn-main:hover { background: var(--plum-dark); border-color: var(--plum-dark); }
+
+/* ── 三題小測驗：疊在花磚上 ── */
+.quiz {
+  position: relative;
+  margin-top: -4.5rem;
+  min-height: 27rem;
+  padding: 1.5rem;
+  background: var(--glaze);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+}
+.quiz-top { display: flex; justify-content: space-between; align-items: baseline; }
+.quiz-top h2 { font-size: 1.05rem; }
+.quiz-count { color: var(--plum-soft); }
+.quiz-prompt { margin-top: 0.75rem; font: 500 1.6rem/1.35 var(--es); }
+.quiz-gap {
+  display: inline-block; min-width: 3.2em;
+  border-bottom: 3px solid var(--plum);
+  color: var(--plum); font-weight: 700; line-height: 1.1; text-align: center;
+}
+.quiz-hint { margin-top: 0.4rem; color: var(--plum-soft); }
+.quiz-options { display: grid; gap: 0.5rem; margin-top: 1rem; }
+.quiz-options button {
+  min-height: 3rem; padding: 0.4rem 1rem;
+  border: 2px solid var(--line); border-radius: 6px;
+  background: var(--glaze); color: inherit;
+  font: 500 1.25rem var(--es); text-align: left; cursor: pointer;
+}
+.quiz-options button:enabled:hover { border-color: var(--plum); }
+.quiz-options button:disabled { cursor: default; }
+.quiz-options .is-right { border-color: var(--good); background: var(--good-bg); font-weight: 700; }
+.quiz-options .is-wrong { border-color: var(--bad); background: var(--bad-bg); }
+.quiz-verdict { margin-top: 1rem; }
+.quiz-verdict strong { color: var(--good); }
+.quiz-verdict.wrong strong { color: var(--bad); }
+.quiz .btn { width: 100%; margin-top: 1rem; }
+.quiz-end { margin-top: 1rem; font-size: 1.35rem; font-weight: 700; line-height: 1.5; }
+
+/* ── Sections ── */
+.section { padding: 5rem 0; }
+.section-light { background: var(--glaze); }
+.section h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); line-height: 1.4; color: var(--plum); text-wrap: balance; }
+.section h3 { font-size: 1.1rem; line-height: 1.5; }
+.lead { margin-top: 0.75rem; max-width: 40em; }
+
+.day {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  margin-top: 2.25rem;
+  list-style: none;
+  border-top: 6px solid var(--line);
+}
+.day li { padding: 1.25rem 1.5rem 0 0; }
+.day-time { color: var(--plum); font-weight: 700; }
+.day h3 { font-size: 1.25rem; }
+.day p { margin-top: 0.35rem; }
+.after-day { margin-top: 2.25rem; max-width: 44em; color: var(--plum-soft); }
+
+.file-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; align-items: center; }
+.file-grid p { margin-top: 1rem; }
+.file { background: var(--wall); border-radius: 6px; }
+.file figcaption { padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--cement); color: var(--plum-soft); }
+.file pre { padding: 1.25rem; overflow-x: auto; line-height: 1.7; }
+
+.start-grid { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 3.5rem; margin: 2.25rem 0; align-items: start; }
+.steps { list-style: none; counter-reset: step; }
+.steps li { position: relative; padding: 0 0 1.5rem 3.5rem; counter-increment: step; }
+.steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: -0.2rem;
+  font: 400 2.25rem/1 var(--title); color: var(--plum);
+}
+.needs { padding: 1.5rem; background: var(--glaze); border-radius: 6px; }
+.needs ul,
+.notice ul { margin: 0.5rem 0 0.75rem; padding-left: 1.25rem; }
+.needs li + li,
+.notice li + li { margin-top: 0.35rem; }
+
+.changes { margin-top: 2rem; border-top: 1px solid var(--cement); }
+.changes div { display: grid; grid-template-columns: 16rem 1fr; gap: 0.25rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--cement); }
+.changes dt { font-weight: 700; }
+.notice { margin-top: 2.5rem; padding: 1.5rem; background: var(--wall); border-radius: 6px; }
+
+/* ── Footer ── */
+.page-footer { padding-bottom: 2rem; }
+.page-footer .street { height: 4.5rem; border-top: 6px solid var(--line); border-bottom: 0; }
+.page-footer .wrap { padding-top: 1.5rem; }
+.page-footer a { display: inline-block; padding: 0.5rem 0; margin-right: 1.5rem; }
+
+@media (max-width: 860px) {
+  .street { height: 6.75rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-bottom: 1rem; }
+  .hero-text { padding-top: 1.5rem; }
+  .quiz { margin-top: 0; }
+  .section { padding: 3.5rem 0; }
+  .day { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 6px solid var(--line); }
+  .day li { padding: 0 0 1.5rem 1.25rem; }
+  .day li:last-child { padding-bottom: 0; }
+  .file-grid,
+  .start-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .changes div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .wrap { padding: 0 1.125rem; }
+  .actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
