@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LetsEspanol 每天 15 分鐘西班牙文 · Saori 謝孟娟</title>
-  <meta name="description" content="開源的西班牙文練習網站：AI 依你的程度每天出題，教西班牙本土說法，學習紀錄存在你自己的 Dropbox。可以免費架設自己的一份。">
+  <meta name="description" content="開源的西班牙文練習網站：AI 依你的程度每天出題，教西班牙本土說法，學習紀錄存在你自己的 Dropbox。用 Dropbox 登入就能開始，也可以架一份自己的。">
   <!-- 社群分享預覽（Threads / FB / LINE） -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hey Saori">
   <meta property="og:url" content="https://lab.heysaori.com/letsespanol.html">
   <meta property="og:title" content="LetsEspanol 每天 15 分鐘西班牙文 · Saori 謝孟娟">
-  <meta property="og:description" content="開源的西班牙文練習網站：AI 依你的程度每天出題，教西班牙本土說法，學習紀錄存在你自己的 Dropbox。可以免費架設自己的一份。">
+  <meta property="og:description" content="開源的西班牙文練習網站：AI 依你的程度每天出題，教西班牙本土說法，學習紀錄存在你自己的 Dropbox。用 Dropbox 登入就能開始，也可以架一份自己的。">
   <meta property="og:image" content="https://lab.heysaori.com/images/og-letsespanol.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <link rel="shortcut icon" href="/favicon.ico?v=1" type="image/x-icon">
   <link href="https://fonts.googleapis.com/css2?family=Federo&family=Alegreya+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/saori-base.css">
-  <link rel="stylesheet" href="css/letsespanol.css">
+  <link rel="stylesheet" href="css/letsespanol.css?v=3">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZJ4RQTVK1"></script>
 <script>
@@ -45,12 +45,12 @@
     <div class="hero-text">
       <h1>LetsEspanol</h1>
       <p class="hero-tagline">每天 15 分鐘，跟西班牙人聊起來</p>
-      <p class="hero-desc">AI 依照你的程度出題，教的是西班牙本土的說法。整個專案開源，你可以免費架一份自己的，改成你想要的樣子。</p>
+      <p class="hero-desc">AI 依照你的程度出題，教的是西班牙本土的說法。用 Dropbox 登入就能開始。整個專案開源，也可以架一份自己的來改。</p>
       <div class="actions">
-        <a href="https://letsespanol.heysaori.com/" class="btn btn-main" target="_blank" rel="noopener" data-track="demo" data-position="top">用範例試用</a>
+        <a href="https://letsespanol.heysaori.com/" class="btn btn-main" target="_blank" rel="noopener" data-track="app" data-position="top">開始使用</a>
         <a href="https://github.com/innerwork-saori/LetsEspanol" class="btn" target="_blank" rel="noopener" data-track="github" data-position="top">到 GitHub 看原始碼</a>
       </div>
-      <p class="actions-note">試用不需要帳號，打開後按「先用範例試用」。</p>
+      <p class="actions-note">想先看看？打開後按「先用範例試用」，不需要帳號。</p>
     </div>
 
     <!-- 題目來自 LetsEspanol 的範例作業，內容在 js/letsespanol.js -->
@@ -100,6 +100,33 @@
 
   <!-- ══════════ 資料是你的 ══════════ -->
   <section class="section section-light">
+    <div class="wrap">
+      <h2>網站和 AI 用 Dropbox 合作</h2>
+      <p class="lead">網站和 AI 不會直接連線，兩邊都只讀寫你 Dropbox 裡的檔案。</p>
+      <div class="arch">
+        <div class="arch-node">
+          <h3>網站</h3>
+          <p>你在手機或電腦上作答、對答案、複習</p>
+        </div>
+        <ul class="arch-link">
+          <li class="arch-go">存作答</li>
+          <li class="arch-back">讀作業和批改</li>
+        </ul>
+        <div class="arch-node arch-node-main">
+          <h3>你的 Dropbox</h3>
+          <p>作業、單字、批改，都是 md 檔</p>
+        </div>
+        <ul class="arch-link">
+          <li class="arch-go">讀作答</li>
+          <li class="arch-back">寫批改和新作業</li>
+        </ul>
+        <div class="arch-node">
+          <h3>AI</h3>
+          <p>每天早上批改昨天的作答，出今天的作業</p>
+        </div>
+      </div>
+    </div>
+
     <div class="wrap file-grid">
       <div>
         <h2>學過的東西，都是你的檔案</h2>
@@ -125,25 +152,21 @@
     </div>
   </section>
 
-  <!-- ══════════ 架設 ══════════ -->
+  <!-- ══════════ 開始使用 ══════════ -->
   <section class="section" id="start">
     <div class="wrap">
-      <h2>架一份自己的</h2>
-      <p class="lead">不用寫程式，照著教學按就可以。每個人用自己的網址和 Dropbox，彼此不相通。</p>
+      <h2>開始使用</h2>
+      <p class="lead">不用安裝，也不用註冊新帳號，登入你的 Dropbox 就可以。</p>
 
       <div class="start-grid">
         <ol class="steps">
           <li>
-            <h3>複製專案，打開網站</h3>
-            <p>在 GitHub 把專案 Fork 到你的帳號，刪掉裡面的 <code>CNAME</code> 檔（那是我的網址），再到 Settings 開啟 Pages。</p>
-          </li>
-          <li>
-            <h3>連上你的 Dropbox</h3>
-            <p>建立一個免費的 Dropbox App，把 App key 和 App 名稱填進 <code>js/config.js</code>。</p>
+            <h3>用 Dropbox 登入</h3>
+            <p>打開 LetsEspanol，登入後選一個資料夾放作業。</p>
           </li>
           <li>
             <h3>做程度測驗</h3>
-            <p>登入後做 15 題，把提示詞貼給 AI 批改，當天就有第一份作業。</p>
+            <p>共 15 題。做完把提示詞貼給你的 AI 批改，當天就有第一份作業。</p>
           </li>
           <li>
             <h3>設定每天出題</h3>
@@ -153,14 +176,19 @@
         <aside class="needs">
           <h3>需要準備</h3>
           <ul>
-            <li>GitHub 帳號</li>
             <li>Dropbox 帳號</li>
             <li>能連接 Dropbox 的 AI。教學用 Claude 示範，每天自動出題需要付費方案。</li>
           </ul>
           <p>沒有付費方案也能用：想練的時候，再請 AI 出一份。</p>
         </aside>
       </div>
-      <a href="https://github.com/innerwork-saori/LetsEspanol/blob/main/docs/%E5%AE%89%E8%A3%9D%E6%95%99%E5%AD%B8.md" class="btn btn-main" target="_blank" rel="noopener" data-track="guide" data-position="start">看完整安裝教學</a>
+      <a href="https://letsespanol.heysaori.com/" class="btn btn-main" target="_blank" rel="noopener" data-track="app" data-position="start">打開 LetsEspanol</a>
+
+      <div class="self-host">
+        <h3>想架一份自己的？</h3>
+        <p>適合想修改內容，或想完全自己掌控的人。不用寫程式，但要多準備一個 GitHub 帳號：把專案 Fork 到你的帳號，再建立自己的 Dropbox App。每一步要按哪裡，教學裡都有寫。</p>
+        <a href="https://github.com/innerwork-saori/LetsEspanol/blob/main/docs/%E5%AE%89%E8%A3%9D%E6%95%99%E5%AD%B8.md" class="btn" target="_blank" rel="noopener" data-track="guide" data-position="start">看安裝教學</a>
+      </div>
     </div>
   </section>
 
@@ -188,6 +216,8 @@
         <h3>使用前要知道</h3>
         <ul>
           <li>專案剛起步，每天自動批改和週報還在實測，可能會遇到問題。</li>
+          <li>目前是早期開放，能登入的人數有限。登入不了的話，可以先架一份自己的。</li>
+          <li>如果哪天我改版或停用這個網站，你 Dropbox 裡的檔案都還在。</li>
           <li>題目和批改由 AI 產生，可能有錯。覺得怪的地方，請再查證。</li>
           <li>網站只看得到自己的資料夾，但你連接 Dropbox 的 AI 可能看得到更多，授權前請留意。</li>
         </ul>

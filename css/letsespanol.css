@@ -128,6 +128,25 @@ code { font-family: Consolas, Menlo, 'Noto Sans TC', monospace; font-size: 0.92e
 .day p { margin-top: 0.35rem; }
 .after-day { margin-top: 2.25rem; max-width: 44em; color: var(--plum-soft); }
 
+/* 架構圖：網站 ⇄ Dropbox ⇄ AI。桌機橫排，手機直排 */
+.arch {
+  display: grid; grid-template-columns: 1fr 9.5rem 1fr 9.5rem 1fr;
+  align-items: center;
+  margin: 2.25rem 0 5rem;
+}
+.arch-node { align-self: stretch; padding: 1.5rem; border: 2px solid var(--line); border-radius: 6px; background: var(--wall); }
+.arch-node h3 { font-size: 1.25rem; }
+.arch-node p { margin-top: 0.35rem; }
+.arch-node-main { border-color: var(--plum); background: var(--plum); color: #fff; }
+.arch-link { display: grid; gap: 1.25rem; padding: 0 0.75rem; list-style: none; text-align: center; font-size: 0.95rem; }
+.arch-link li { position: relative; padding-bottom: 0.4rem; border-bottom: 3px solid var(--plum); }
+.arch-link li::after {
+  content: ''; position: absolute; bottom: -8.5px;
+  border: 7px solid transparent;
+}
+.arch-link .arch-go::after { right: -5px; border-left: 10px solid var(--plum); border-right: 0; }
+.arch-link .arch-back::after { left: -5px; border-right: 10px solid var(--plum); border-left: 0; }
+
 .file-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; align-items: center; }
 .file-grid p { margin-top: 1rem; }
 .file { background: var(--wall); border-radius: 6px; }
@@ -147,6 +166,9 @@ code { font-family: Consolas, Menlo, 'Noto Sans TC', monospace; font-size: 0.92e
 .notice ul { margin: 0.5rem 0 0.75rem; padding-left: 1.25rem; }
 .needs li + li,
 .notice li + li { margin-top: 0.35rem; }
+
+.self-host { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--cement); }
+.self-host p { max-width: 44em; margin: 0.5rem 0 1.25rem; }
 
 .changes { margin-top: 2rem; border-top: 1px solid var(--cement); }
 .changes div { display: grid; grid-template-columns: 16rem 1fr; gap: 0.25rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--cement); }
@@ -168,6 +190,12 @@ code { font-family: Consolas, Menlo, 'Noto Sans TC', monospace; font-size: 0.92e
   .day { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 6px solid var(--line); }
   .day li { padding: 0 0 1.5rem 1.25rem; }
   .day li:last-child { padding-bottom: 0; }
+  .arch { grid-template-columns: minmax(0, 1fr); margin-bottom: 3.5rem; }
+  .arch-link { grid-template-columns: 1fr 1fr; gap: 0; padding: 0.75rem 0; }
+  .arch-link li { padding: 0; border: 0; }
+  .arch-link li::after { content: none; }
+  .arch-go::before { content: '↓ '; color: var(--plum); font-weight: 700; }
+  .arch-back::before { content: '↑ '; color: var(--plum); font-weight: 700; }
   .file-grid,
   .start-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .changes div { grid-template-columns: minmax(0, 1fr); }
