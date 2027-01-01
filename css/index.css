@@ -120,6 +120,10 @@
     }
 
     .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
       opacity: 0;
       animation: fadeUp 0.9s 1.05s ease forwards;
     }
@@ -141,6 +145,23 @@
       background: var(--accent3);
       color: var(--ink);
     }
+
+    /* 次要按鈕：不搶「立即預約諮詢」的主按鈕 */
+    .btn-outline {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      border: 1px solid var(--accent1);
+      border-radius: 12px;
+      color: var(--accent1);
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn-outline:hover { background: var(--accent1); color: var(--paper); }
+    .hero-cta .btn-outline { border-color: rgba(250,247,242,0.45); color: var(--paper); }
+    .hero-cta .btn-outline:hover { background: rgba(250,247,242,0.14); }
 
     .hero-scroll {
       position: absolute;
@@ -485,6 +506,11 @@
       border-radius: 1px;
     }
 
+    /* ── SPEAKING（卡片沿用 EXPERTISE 的樣式） ── */
+    .speaking-lead { margin-bottom: 2rem; color: var(--text-mid); }
+    .speaking-form { font-size: 0.82rem; color: var(--text-mid); }
+    .speaking-proof { margin: 2rem 0 1.5rem; font-size: 0.88rem; color: var(--text-mid); }
+
     /* ── CTA ── */
     .cta-section {
       background: var(--ink);
@@ -607,6 +633,7 @@
     @media (max-width: 680px) {
       .about-wrap { grid-template-columns: 1fr; gap: 2rem; }
       .about-sidebar { position: static; }
+      .hero-scroll { display: none; } /* 兩顆按鈕會疊成兩排，避免提示線壓到卡片 */
       .exp-grid { grid-template-columns: 1fr; }
     }
   
