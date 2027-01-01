@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>個人風格檢核表 · Saori 謝孟娟</title>
-  <meta name="description" content="5 分鐘、40 個工作要素，一輪一輪選出最像你的那一個，看看你做事偏向理智、組織、開創還是情感型。">
+  <meta name="description" content="跟某個同事一起做事總是特別累？12 個工作情境，約 5 分鐘，看見你們的第一步哪裡不一樣，下次可以怎麼開口。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="shortcut icon" href="/favicon.ico?v=1" type="image/x-icon">
@@ -41,9 +41,9 @@
   </div>
   <div class="hero-inner">
     <div class="hero-label">by Saori · work style</div>
-    <h1 class="hero-title">你習慣<span class="ws-nowrap">怎麼做事？</span></h1>
+    <h1 class="hero-title">事情來了，<span class="ws-nowrap">你先做什麼？</span></h1>
     <div class="hero-divider"></div>
-    <p class="hero-desc">花 5 分鐘，從 40 個工作要素裡挑出最像你的<br>看見自己做事的優勢，也看見容易卡住的地方</p>
+    <p class="hero-desc">12 個工作情境，約 5 分鐘<br>看見你和同事卡在哪裡，下次怎麼開口</p>
   </div>
 </section>
 
@@ -51,19 +51,10 @@
 
   <!-- ── 開始前 ── -->
   <section class="ws-panel" id="ws-home">
-    <h2 class="ws-title">怎麼進行</h2>
-    <p class="ws-lead">一共 5 組，每組有 8 個工作要素。每一組都分三輪，越選越少，最後只留下最像你的那一個。</p>
-
-    <!-- 三輪篩選的示意：數字就是每一輪留下的數量 -->
-    <ol class="ws-funnel" aria-label="每一組的三輪篩選">
-      <li><span class="ws-funnel-num">8</span><span class="ws-funnel-text">個工作要素</span></li>
-      <li><span class="ws-funnel-num">4</span><span class="ws-funnel-text">先選出比較像你的</span></li>
-      <li><span class="ws-funnel-num">2</span><span class="ws-funnel-text">再從中留下更像的</span></li>
-      <li><span class="ws-funnel-num">1</span><span class="ws-funnel-text">最後只留一個</span></li>
-    </ol>
-
-    <p class="ws-note">不用想太久，照你平常工作的樣子選，而不是你希望自己成為的樣子。沒有哪一種風格比較好。</p>
-    <button type="button" class="ws-btn" id="ws-start">開始測驗</button>
+    <h2 class="ws-title">先想一個讓你合作起來很累的人</h2>
+    <p class="ws-lead">事情一來，有人先問為什麼，有人先列清單，有人直接動手，有人先去找人聊。第一步不一樣，就容易覺得對方在拖、在催，或是不在乎。先做完你自己的 12 題，最後再回來看那個人。</p>
+    <p class="ws-note ws-how">每一題依序點兩個：先點你最先會做的，再點接著會做的。想平常的自己，不用想怎麼做才對。</p>
+    <button type="button" class="ws-btn" id="ws-start">看第一題</button>
   </section>
 
   <!-- ── 題目 ── -->
@@ -72,24 +63,37 @@
     <p class="ws-set-label" id="ws-set-label"></p>
     <h2 class="ws-title" id="ws-question" tabindex="-1"></h2>
     <div class="ws-grid" id="ws-grid"></div>
+    <p class="ws-count" id="ws-count" role="status" aria-live="polite"></p>
     <div class="ws-actions">
-      <p class="ws-count" id="ws-count" role="status" aria-live="polite"></p>
-      <button type="button" class="ws-btn" id="ws-next" disabled>下一步</button>
+      <button type="button" class="ws-btn ws-btn-ghost" id="ws-back"></button>
+      <button type="button" class="ws-btn" id="ws-next" disabled></button>
     </div>
   </section>
 
   <!-- ── 結果 ── -->
   <section class="ws-panel" id="ws-result" hidden>
-    <p class="ws-set-label">你的行事風格比較偏向</p>
+    <p class="ws-set-label">你通常是</p>
     <div id="ws-top" tabindex="-1"></div>
 
-    <h3 class="ws-subtitle">四種風格的分數</h3>
-    <p class="ws-note">每一型最高 40 分。分數接近的風格，你多半也用得上。</p>
+    <div class="ws-partner">
+      <h3 class="ws-subtitle" id="ws-partner-title">讓你覺得累的那個人，比較像哪一種？</h3>
+      <div class="ws-partner-list" id="ws-partner-list" role="group" aria-labelledby="ws-partner-title"></div>
+      <div id="ws-partner-text" aria-live="polite"></div>
+    </div>
+
+    <h3 class="ws-subtitle">你的四種第一步</h3>
+    <p class="ws-note">最先做的算 2 分，接著做的算 1 分，每種最高 24 分。</p>
     <ul class="ws-bars" id="ws-bars"></ul>
 
+    <div id="ws-low">
+      <h3 class="ws-subtitle">你比較少走的那一步</h3>
+      <div id="ws-low-text"></div>
+    </div>
+
+    <p class="ws-note ws-disclaimer">這是幫助你觀察自己的小練習，不是心理測驗。情境與類型皆為自行撰寫。</p>
     <div class="ws-result-actions">
       <a href="booking.html" class="ws-btn">帶著結果預約諮詢</a>
-      <button type="button" class="ws-btn ws-btn-ghost" id="ws-again">重新測驗</button>
+      <button type="button" class="ws-btn ws-btn-ghost" id="ws-again">再做一次</button>
     </div>
   </section>
 

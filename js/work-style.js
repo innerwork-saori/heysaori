@@ -1,117 +1,148 @@
 /* work-style.js — 個人風格檢核表
- * 流程：5 組 × 8 個工作要素，每組三輪篩選（8 → 4 → 2 → 1），依選擇累計四種風格的分數。
- * 純前端計算，不存檔、不送出。
+ * 流程：12 個工作情境，每題依序點兩個反應：最先做的 +2、接著做的 +1，累計四種風格的分數。
+ * 題目、選項與類型說明皆為自行撰寫。純前端計算，不存檔、不送出。
  */
 
 // ─── 題庫 ────────────────────────────────────────────────────────────────────
-// 每組 8 項，位置固定對應 TYPE_OF（理智、理智、開創、開創、組織、組織、情感、情感）
-const WS_SETS = [
-  ['獨當一面', '綜整研判', '變化多元', '創新獨特', '規劃組織', '井然有序', '同理情感', '接觸人群'],
-  ['實事求是', '問題解析', '實驗嘗試', '規劃遠景', '掌控管理', '資料彙整', '支持輔導', '建立關係'],
-  ['追根究底', '邏輯思考', '創新研發', '無拘無束', '建立規則', '行政處理', '傾聽他人', '團隊合作'],
-  ['績效導向', '數據分析', '發揮想像', '推銷想法', '協調支援', '注重細節', '感性溫馨', '教育咨詢'],
-  ['明快決策', '分析推理', '創意設計', '新奇刺激', '執行計畫', '按部就班', '關懷弱勢', '協助他人']
+// 每題四個反應各對應一種風格：U 先看懂、P 先排好、T 先試做、A 先問人
+const WS_QUESTIONS = [
+  { q: '主管丟來一個你沒做過的案子。',
+    U: '先弄清楚這個案子為什麼要做', P: '先把要做的事列出來，排好日期', T: '先做一個粗糙的版本看看', A: '先去找做過類似案子的人聊聊' },
+  { q: '會議開了四十分鐘，還沒有結論。',
+    U: '把大家講不清楚的地方問明白', P: '提醒剩下的時間，把議題排個順序', T: '提議先挑一個做法，試一週再說', A: '請還沒開口的人也說說看' },
+  { q: '新工具上線，下個月全公司都要用。',
+    U: '先讀說明，了解它和舊的差在哪裡', P: '先想好資料怎麼搬、哪一天切換', T: '直接打開來按按看', A: '問問同事最擔心哪個部分' },
+  { q: '客戶臨時說，方向要改。',
+    U: '追問是什麼事情讓他們改變想法', P: '重排時程，看哪些地方會受影響', T: '當天就改一小段給他們看', A: '先打電話，聽聽對方現在急不急' },
+  { q: '你要教新來的同事一件工作。',
+    U: '先講這件事的來龍去脈', P: '給他一份照著做就會的步驟', T: '讓他先動手，卡住了再教', A: '先聊聊他以前做過什麼、怕什麼' },
+  { q: '成果出來了，數字比預期差很多。',
+    U: '一筆一筆往回找，看問題出在哪裡', P: '回頭檢查流程，看漏掉了哪一步', T: '換個做法，馬上再跑一次', A: '找一起做的人，說說各自看到的狀況' },
+  { q: '星期五下午，突然多出兩個小時。',
+    U: '讀那篇存了很久、一直沒看的資料', P: '清掉待辦，把下週先排好', T: '玩一個一直想試的新點子', A: '約同事喝杯咖啡，聊聊近況' },
+  { q: '兩個同事為了做法僵住了。',
+    U: '把兩邊的理由攤開來比較', P: '訂出期限，還有最後怎麼決定', T: '兩種都先小規模做做看', A: '分別聽他們說，讓氣氛緩下來' },
+  { q: '你下週要上台分享。',
+    U: '先確定自己真的懂要講的內容', P: '先排出大綱，算好每段幾分鐘', T: '先講一遍給自己聽，邊講邊改', A: '先打聽台下是誰，想聽什麼' },
+  { q: '手上同時有三件急事。',
+    U: '先想哪一件影響最大', P: '排出時段，一件一件完成', T: '挑一件馬上能動的，先做再說', A: '問問三邊的人，誰可以等一下' },
+  { q: '公司宣布組織要調整。',
+    U: '想弄懂為什麼是現在調整', P: '先整理手上的工作，準備好交接', T: '趁這個機會提一個新的做法', A: '先關心身邊的人有沒有受影響' },
+  { q: '一個做了很久的案子，終於結束了。',
+    U: '想想這一次到底學到了什麼', P: '把檔案收好，下次找得到', T: '已經開始想下一個要做什麼', A: '謝謝一起做的人，約大家吃飯' }
 ];
-const WS_TYPE_OF = ['R', 'R', 'I', 'I', 'O', 'O', 'F', 'F'];
 
-// 每組三輪：選 4 個（各 +1）→ 從中選 2 個（各 +2）→ 再選 1 個（+2），單項最高 5 分
-const WS_ROUNDS = [
-  { pick: 4, point: 1 },
-  { pick: 2, point: 2 },
-  { pick: 1, point: 2 }
-];
-
-// 單一風格每組最高 8 分（兩項都進前 4、前 2，其中一項留到最後）
-const WS_MAX_PER_TYPE = WS_SETS.length * 8;
+const WS_POINTS = [2, 1]; // 最先做的、接著做的
+const WS_MAX_PER_TYPE = WS_QUESTIONS.length * WS_POINTS[0];
 
 const WS_TYPES = {
-  I: {
-    name: '開創型',
-    trait: '想法鮮活多變，勇於嘗試，工作時強調創新與嘗試。但有時可能會因為過於求新求變，致使在工作執行時會不切實際、虎頭蛇尾。',
-    pro: '創意思考、勇於嘗試',
-    con: '天馬行空、不切實際'
+  U: {
+    label: '先看懂',
+    name: '先看懂的人',
+    trait: '你要知道事情為什麼是這樣，才能放心往前走。大家急著開始時，你常常是問出關鍵問題的那一位。',
+    pro: '能看出真正卡住的地方',
+    con: '想得太久，別人以為你還沒開始',
+    ask: '這件事要懂到幾分，你才願意動手？',
+    low: '你比較少先停下來問原因。下次動手前，可以多問一句：「這件事到底要解決什麼？」'
   },
-  F: {
-    name: '情感型',
-    trait: '人際互動特質強，樂於助人，工作時強調團隊的和諧與合作。但有時可能會因為太過人際考量，而較為優柔寡斷。',
-    pro: '關懷可親、樂於助人',
-    con: '感情用事、優柔寡斷'
+  P: {
+    label: '先排好',
+    name: '先排好的人',
+    trait: '事情有了順序，你就安心了。一團亂的案子到你手上，會慢慢變成一張看得懂的清單。',
+    pro: '說好的事情，會準時完成',
+    con: '計畫被打亂時，容易跟著心煩',
+    ask: '上一次計畫被打亂，後來真的變糟了嗎？',
+    low: '你比較少先排順序。下次事情一多，可以先寫下三件事和各自的期限，再開始做。'
   },
-  O: {
-    name: '組織型',
-    trait: '事務管理特質強，工作時強調按部就班，任務執行謹慎可靠。但有時可能會因為太過強調條理組織，而欠缺彈性。',
-    pro: '按部就班、組織條理',
-    con: '較少彈性、不愛變通'
+  T: {
+    label: '先試做',
+    name: '先試做的人',
+    trait: '與其討論，你寧可先做一個出來看看。很多事是因為你先動了，大家才知道可不可行。',
+    pro: '能讓停住的事情動起來',
+    con: '新的開始很多，收尾常常留給別人',
+    ask: '手上開了頭的事，哪一件最值得你做完？',
+    low: '你比較少先動手試。下次想得差不多時，可以先花三十分鐘做一個很粗糙的版本。'
   },
-  R: {
-    name: '理智型',
-    trait: '邏輯分析特質強，工作時重視證據、數據，行事重視追根究底。但有時會因為對事不對人，而影響人際相處的氣氛。',
-    pro: '邏輯分析、就事論事',
-    con: '義正嚴辭、心直口快'
+  A: {
+    label: '先問人',
+    name: '先問人的人',
+    trait: '你會先注意到人。誰還沒說話、誰最近很累，你通常比別人早知道，事情也因此比較好談。',
+    pro: '大家願意跟你說真話',
+    con: '顧著別人，自己的意見最後才說',
+    ask: '最近一次，你把自己的意見吞回去，是什麼事？',
+    low: '你比較少先問身邊的人。下次決定之前，可以先找一個會受影響的人聊五分鐘。'
   }
 };
-const WS_TIE_ORDER = ['I', 'F', 'O', 'R']; // 同分時的顯示順序（與原版檢核表一致）
-const WS_BAR_ORDER = ['R', 'O', 'I', 'F'];
+const WS_ORDER = ['U', 'P', 'T', 'A'];
+
+// 合作對象：怎麼認出這種人（look）、下次可以先說的話（say）
+const WS_PARTNERS = {
+  U: { look: '一直問為什麼', say: '「我先講為什麼要做這件事。你聽完，覺得哪裡還不清楚？」' },
+  P: { look: '一直催進度', say: '「我星期三先給你初稿，星期五定稿。這樣排可以嗎？」' },
+  T: { look: '沒講完就動手', say: '「你先試半天，下午我們一起看結果，再決定要不要繼續。」' },
+  A: { look: '總要先問大家', say: '「你覺得這件事會影響到誰？我們先一起去問那個人。」' }
+};
+// 兩種風格碰在一起時容易卡住的地方，鍵依 WS_ORDER 的順序組合
+const WS_PAIRS = {
+  UU: '你們都想先弄懂，討論很深，卻可能一直沒有人開始動手。',
+  UP: '一個還在問為什麼，一個已經在排日期。一邊覺得太趕，一邊覺得怎麼還沒定案。',
+  UT: '一個想先想清楚，一個想先做了再說。一邊覺得對方太衝，一邊覺得對方在拖。',
+  UA: '一個在談事情的道理，一個在想大家的感受。一邊覺得沒講到重點，一邊覺得有點冷。',
+  PP: '你們都有自己的排法，累的常常是要照誰的順序走。',
+  PT: '一個照計畫走，一個邊做邊改。一邊覺得說好的又變了，一邊覺得被綁住。',
+  PA: '一個急著把時間定下來，一個想先問過大家。一邊覺得進度卡住，一邊覺得沒有人被問到。',
+  TT: '你們都動得很快，事情開了很多頭，最後不知道誰要收尾。',
+  TA: '一個已經動手了，一個還在顧慮其他人。一邊覺得綁手綁腳，一邊覺得沒被告知。',
+  AA: '你們都很顧慮對方，真正不同意的地方，可能兩個人都沒說出口。'
+};
 
 // ─── 狀態 ────────────────────────────────────────────────────────────────────
 const state = {
-  setIdx: 0,
-  roundIdx: 0,
-  score: { R: 0, I: 0, O: 0, F: 0 },
-  alive: new Set(),    // 這一輪還能選的項目
-  selected: new Set()  // 這一輪目前選到的項目
+  idx: 0,
+  answers: WS_QUESTIONS.map(() => []) // 每題依序存兩個風格代號
 };
 
 const el = (id) => document.getElementById(id);
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ─── 狀態變更 ────────────────────────────────────────────────────────────────
+// ─── 狀態變更與計分 ──────────────────────────────────────────────────────────
 function resetQuiz() {
-  state.setIdx = 0;
-  state.score = { R: 0, I: 0, O: 0, F: 0 };
-  startSet();
+  state.idx = 0;
+  state.answers = WS_QUESTIONS.map(() => []);
 }
 
-function startSet() {
-  state.roundIdx = 0;
-  state.alive = new Set(WS_TYPE_OF.keys());
-  state.selected = new Set();
-}
-
-function toggleOption(i) {
-  if (!state.alive.has(i)) return;
-  const need = WS_ROUNDS[state.roundIdx].pick;
-  if (state.selected.has(i)) {
-    state.selected.delete(i);
-  } else if (need === 1) {
-    state.selected = new Set([i]); // 最後一輪直接換選，不用先取消
-  } else if (state.selected.size >= need) {
-    renderCount(`只能選 ${need} 個，先取消一個再換`);
+// 再點一次取消；已經選滿兩個時不動作
+function toggleOption(type) {
+  const picked = state.answers[state.idx];
+  const at = picked.indexOf(type);
+  if (at >= 0) picked.splice(at, 1);
+  else if (picked.length < WS_POINTS.length) picked.push(type);
+  else {
+    renderCount('已經選了兩個，點一下可以取消');
     return;
-  } else {
-    state.selected.add(i);
   }
   renderOptions();
   renderCount();
 }
 
-// 回傳 true 表示整份測驗結束
-function commitRound() {
-  const round = WS_ROUNDS[state.roundIdx];
-  state.selected.forEach((i) => { state.score[WS_TYPE_OF[i]] += round.point; });
-  state.alive = new Set(state.selected);
-  state.selected = new Set();
-  state.roundIdx += 1;
-  if (state.roundIdx < WS_ROUNDS.length) return false;
-  state.setIdx += 1;
-  if (state.setIdx >= WS_SETS.length) return true;
-  startSet();
-  return false;
+function totalScore() {
+  const score = { U: 0, P: 0, T: 0, A: 0 };
+  state.answers.forEach((picked) => picked.forEach((t, n) => { score[t] += WS_POINTS[n]; }));
+  return score;
 }
 
-function topTypes() {
-  const top = Math.max(...Object.values(state.score));
-  return WS_TIE_ORDER.filter((t) => state.score[t] === top);
+function typesAt(score, value) {
+  return WS_ORDER.filter((t) => score[t] === value);
+}
+const pairKey = (a, b) => WS_ORDER.filter((t) => t === a || t === b).join('').padEnd(2, a);
+const topTypes = (score) => typesAt(score, Math.max(...Object.values(score)));
+const lowTypes = (score) => typesAt(score, Math.min(...Object.values(score)));
+
+// 每題換一個起點、每四題換一次方向，讓每種風格在四個位置各出現三次
+function optionOrder(idx) {
+  const shift = idx % WS_ORDER.length;
+  const order = WS_ORDER.slice(shift).concat(WS_ORDER.slice(0, shift));
+  return Math.floor(idx / WS_ORDER.length) % 2 ? order.reverse() : order;
 }
 
 // ─── 畫面 ────────────────────────────────────────────────────────────────────
@@ -126,76 +157,89 @@ function focusTop(target, scrollTarget = target) {
 }
 
 function renderProgress() {
-  const stepsDone = state.setIdx * WS_ROUNDS.length + state.roundIdx;
-  el('ws-progress').innerHTML = WS_SETS.map((_, s) =>
-    '<span class="ws-progress-set">' + WS_ROUNDS.map((_, r) => {
-      const n = s * WS_ROUNDS.length + r;
-      const cls = n < stepsDone ? 'is-done' : n === stepsDone ? 'is-current' : '';
-      return `<i class="${cls}"></i>`;
-    }).join('') + '</span>'
-  ).join('');
-  el('ws-progress').setAttribute('aria-label',
-    `第 ${state.setIdx + 1} 組，共 ${WS_SETS.length} 組；第 ${state.roundIdx + 1} 輪，共 ${WS_ROUNDS.length} 輪`);
-}
-
-function renderQuestion() {
-  const need = WS_ROUNDS[state.roundIdx].pick;
-  el('ws-set-label').textContent = `第 ${state.setIdx + 1} 組，共 ${WS_SETS.length} 組`;
-  el('ws-question').textContent = state.roundIdx === 0
-    ? `選出 ${need} 個比較像你的`
-    : state.roundIdx === 1
-      ? `從這 4 個裡，再留下 ${need} 個`
-      : '最後，只留下最像你的 1 個';
-  const lastStep = state.setIdx === WS_SETS.length - 1 && state.roundIdx === WS_ROUNDS.length - 1;
-  el('ws-next').textContent = lastStep ? '看結果' : '下一步';
+  el('ws-progress').innerHTML = WS_QUESTIONS.map((_, n) => {
+    const cls = n < state.idx ? 'is-done' : n === state.idx ? 'is-current' : '';
+    return `<i class="${cls}"></i>`;
+  }).join('');
+  el('ws-progress').setAttribute('aria-label', `第 ${state.idx + 1} 題，共 ${WS_QUESTIONS.length} 題`);
 }
 
 function renderOptions() {
-  el('ws-grid').innerHTML = WS_SETS[state.setIdx].map((word, i) => {
-    const out = !state.alive.has(i);
-    const on = state.selected.has(i);
-    return `<button type="button" class="ws-opt${on ? ' is-on' : ''}${out ? ' is-out' : ''}" data-i="${i}" aria-pressed="${on}"${out ? ' disabled' : ''}>${word}</button>`;
+  const item = WS_QUESTIONS[state.idx];
+  const picked = state.answers[state.idx];
+  el('ws-grid').innerHTML = optionOrder(state.idx).map((t) => {
+    const at = picked.indexOf(t);
+    const mark = at < 0 ? '' : at === 0 ? '先' : '再';
+    return `<button type="button" class="ws-opt${at >= 0 ? ' is-on' : ''}" data-t="${t}" aria-pressed="${at >= 0}"><span class="ws-opt-mark">${mark}</span>${item[t]}</button>`;
   }).join('');
 }
 
 function renderCount(warning) {
-  const need = WS_ROUNDS[state.roundIdx].pick;
-  const n = state.selected.size;
+  const n = state.answers[state.idx].length;
   const count = el('ws-count');
   count.classList.toggle('is-warn', Boolean(warning));
-  count.textContent = warning || `已選 ${n} / ${need}`;
-  el('ws-next').disabled = n !== need;
+  count.textContent = warning || ['點你最先會做的', '再點接著會做的', '選好了'][n];
+  el('ws-next').disabled = n !== WS_POINTS.length;
 }
 
-function renderRound() {
+function renderQuestion() {
   renderProgress();
-  renderQuestion();
+  el('ws-set-label').textContent = `第 ${state.idx + 1} 題，共 ${WS_QUESTIONS.length} 題`;
+  el('ws-question').textContent = WS_QUESTIONS[state.idx].q;
+  el('ws-back').textContent = state.idx ? '上一題' : '回說明';
+  el('ws-next').textContent = state.idx === WS_QUESTIONS.length - 1 ? '看結果' : '下一題';
   renderOptions();
   renderCount();
 }
 
 function renderResult() {
-  el('ws-top').innerHTML = topTypes().map((t) => {
+  const score = totalScore();
+  const top = topTypes(score);
+  const low = lowTypes(score);
+
+  el('ws-top').innerHTML = top.map((t) => {
     const x = WS_TYPES[t];
     return `<article class="ws-type" data-type="${t}">
       <h2 class="ws-type-name">${x.name}</h2>
       <p class="ws-type-trait">${x.trait}</p>
       <dl class="ws-type-points">
-        <div><dt>優勢</dt><dd>${x.pro}</dd></div>
-        <div><dt>要留意</dt><dd>${x.con}</dd></div>
+        <div><dt>別人可以靠你</dt><dd>${x.pro}</dd></div>
+        <div><dt>自己要留意</dt><dd>${x.con}</dd></div>
       </dl>
+      <p class="ws-type-ask">${x.ask}</p>
     </article>`;
   }).join('');
 
-  el('ws-bars').innerHTML = WS_BAR_ORDER.map((t) => {
-    const pct = Math.round(state.score[t] / WS_MAX_PER_TYPE * 100);
+  el('ws-bars').innerHTML = WS_ORDER.map((t) => {
+    const pct = Math.round(score[t] / WS_MAX_PER_TYPE * 100);
     return `<li class="ws-bar" data-type="${t}">
-      <span class="ws-bar-name">${WS_TYPES[t].name}</span>
+      <span class="ws-bar-name">${WS_TYPES[t].label}</span>
       <span class="ws-bar-track"><span class="ws-bar-fill" style="width:${pct}%"></span></span>
-      <span class="ws-bar-score">${state.score[t]}</span>
-      <span class="ws-bar-pro">${WS_TYPES[t].pro}</span>
+      <span class="ws-bar-score">${score[t]}</span>
     </li>`;
   }).join('');
+
+  renderPartner(null);
+
+  // 四種同分時沒有「最少」可言
+  el('ws-low').hidden = top.length === WS_ORDER.length;
+  el('ws-low-text').innerHTML = low.map((t) => `<p class="ws-note">${WS_TYPES[t].low}</p>`).join('');
+  return top;
+}
+
+// 選了合作對象後，說明兩個人容易卡在哪裡；自己同分時，每一種各列一句
+function renderPartner(type) {
+  el('ws-partner-list').innerHTML = WS_ORDER.map((t) =>
+    `<button type="button" class="ws-partner-btn${t === type ? ' is-on' : ''}" data-t="${t}" aria-pressed="${t === type}">${WS_PARTNERS[t].look}</button>`
+  ).join('');
+  if (!type) {
+    el('ws-partner-text').innerHTML = '';
+    return;
+  }
+  const mine = topTypes(totalScore());
+  el('ws-partner-text').innerHTML = mine.map((t) =>
+    `<p class="ws-partner-why">${mine.length > 1 ? `<b>你${WS_TYPES[t].label}時：</b>` : ''}${WS_PAIRS[pairKey(t, type)]}</p>`
+  ).join('') + `<p class="ws-note">下次可以先這樣說</p><p class="ws-partner-say">${WS_PARTNERS[type].say}</p>`;
 }
 
 // ─── GA 事件 ─────────────────────────────────────────────────────────────────
@@ -216,24 +260,33 @@ document.addEventListener('click', function (e) {
 function handleStart() {
   resetQuiz();
   showPanel('ws-quiz');
-  renderRound();
+  renderQuestion();
   focusTop(el('ws-question'));
   track('work_style_start');
 }
 
 function handleNext() {
-  if (state.selected.size !== WS_ROUNDS[state.roundIdx].pick) return;
-  const finished = commitRound();
-  if (finished) {
-    renderResult();
+  if (state.answers[state.idx].length !== WS_POINTS.length) return;
+  if (state.idx === WS_QUESTIONS.length - 1) {
+    const top = renderResult();
     showPanel('ws-result');
     focusTop(el('ws-top'), el('ws-result'));
-    track('work_style_complete', { type: topTypes().map((t) => WS_TYPES[t].name).join(',') });
+    track('work_style_complete', { type: top.map((t) => WS_TYPES[t].name).join(',') });
     return;
   }
-  renderRound();
-  // 換組時整組字都換了，把焦點帶回題目；同組內的下一輪留在原位，看得到哪些被劃掉
-  if (state.roundIdx === 0) focusTop(el('ws-question'));
+  state.idx += 1;
+  renderQuestion();
+  focusTop(el('ws-question'));
+}
+
+function handleBack() {
+  if (state.idx === 0) {
+    handleAgain();
+    return;
+  }
+  state.idx -= 1;
+  renderQuestion();
+  focusTop(el('ws-question'));
 }
 
 function handleAgain() {
@@ -246,15 +299,21 @@ function init() {
   el('ws-home').tabIndex = -1;
   el('ws-start').addEventListener('click', handleStart);
   el('ws-next').addEventListener('click', handleNext);
+  el('ws-back').addEventListener('click', handleBack);
   el('ws-again').addEventListener('click', handleAgain);
+  el('ws-partner-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ws-partner-btn');
+    if (!btn) return;
+    renderPartner(btn.dataset.t);
+    el('ws-partner-list').querySelector(`[data-t="${btn.dataset.t}"]`).focus({ preventScroll: true });
+  });
   el('ws-grid').addEventListener('click', (e) => {
     const opt = e.target.closest('.ws-opt');
-    if (opt) {
-      toggleOption(Number(opt.dataset.i));
-      // 重繪後把焦點放回同一格，鍵盤操作才不會掉
-      const again = el('ws-grid').querySelector(`[data-i="${opt.dataset.i}"]`);
-      if (again && !again.disabled) again.focus({ preventScroll: true });
-    }
+    if (!opt) return;
+    const type = opt.dataset.t;
+    toggleOption(type);
+    // 重繪後把焦點放回同一格，鍵盤操作才不會掉
+    el('ws-grid').querySelector(`[data-t="${type}"]`).focus({ preventScroll: true });
   });
 }
 
