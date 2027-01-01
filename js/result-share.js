@@ -2,6 +2,7 @@
  * 結果放在網址 # 後面：r＝結果、t＝完成時間（分鐘，36 進位）、n＝使用者自己填的名字（可省略）。
  * 瀏覽器不會把這段送到伺服器，也不存檔。姓名與時間不可以放進 GA 事件。
  * 用法：ResultShare.mount(容器, { tool, name, note, meta, summary(), image() })，結果改變後再呼叫一次即可。
+ *   c＝使用者填的補充文字（可省略，目前只有 4S 盤點的「正在面對的改變」）。
  *   meta 是用來顯示「姓名・完成時間」的元素；lang 填 'en' 時介面用英文，預設中文。
  */
 const ResultShare = (function () {
@@ -14,10 +15,11 @@ const ResultShare = (function () {
 
   // ─── 網址裡的結果 ──────────────────────────────────────────────────────────
   const NAME_MAX = 20;
+  const NOTE_MAX = 60;
   const MINUTE = 60000;
-  const cleanName = (s) => Array.from(String(s || '').replace(/\s+/g, ' ').trim()).slice(0, NAME_MAX).join('');
+  const clean = (s, max) => Array.from(String(s || '').replace(/\s+/g, ' ').trim()).slice(0, max).join('');
 
-  // 回傳 { code, time, name }；沒有結果時回傳 null。時間不合理就當作沒有
+  // 回傳 { code, time, name, note }；沒有結果時回傳 null。時間不合理就當作沒有
   function read() {
     const p = new URLSearchParams(location.hash.slice(1));
     const code = p.get('r');
@@ -25,13 +27,14 @@ const ResultShare = (function () {
     const t = p.get('t') || '';
     const time = /^[0-9a-z]{1,7}$/.test(t) ? parseInt(t, 36) * MINUTE : 0;
     const valid = time > Date.UTC(2026, 11, 1) && time < Date.now() + 24 * 60 * MINUTE;
-    return { code, time: valid ? time : 0, name: cleanName(p.get('n')) };
+    return { code, time: valid ? time : 0, name: clean(p.get('n'), NAME_MAX), note: clean(p.get('c'), NOTE_MAX) };
   }
   // 用 replaceState：不多一筆瀏覽紀錄，離開後按上一頁會回到結果
-  function write({ code, time, name }) {
+  function write({ code, time, name, note }) {
     const p = new URLSearchParams({ r: code });
     if (time) p.set('t', Math.floor(time / MINUTE).toString(36));
-    if (cleanName(name)) p.set('n', cleanName(name));
+    if (clean(name, NAME_MAX)) p.set('n', clean(name, NAME_MAX));
+    if (clean(note, NOTE_MAX)) p.set('c', clean(note, NOTE_MAX));
     history.replaceState(null, '', '#' + p);
   }
   function formatTime(time) {
@@ -93,10 +96,10 @@ const ResultShare = (function () {
     if (spec.meta) y = para(spec.meta, `400 34px ${SANS}`, '#8c8278', y, 54);
     y += 80;
     y = para(spec.lead, `400 42px ${SANS}`, '#5c5549', y, 60) + 60;
-    // 名稱太長就縮小，讓每個名稱都能放在一行
+    // 名稱太長就縮小，盡量放在一行；縮到 64 還放不下就換行
     let size = spec.names.length > 2 ? 76 : 112;
     ctx.font = `700 ${size}px ${SERIF}`;
-    size = Math.floor(size * Math.min(1, (W - PAD * 2) / Math.max(...spec.names.map((n) => ctx.measureText(n.text).width))));
+    size = Math.max(64, Math.floor(size * Math.min(1, (W - PAD * 2) / Math.max(...spec.names.map((n) => ctx.measureText(n.text).width)))));
     y += size * 0.35;
     spec.names.forEach((n) => { y = para(n.text, `700 ${size}px ${SERIF}`, n.color, y, size * 1.35); });
     y += 10;

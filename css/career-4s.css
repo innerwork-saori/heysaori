@@ -75,7 +75,7 @@
   padding: 3rem 1.25rem 6rem;
 }
 .fs-panel { scroll-margin-top: calc(var(--fs-nav-h) + 1.5rem); }
-.fs-panel:focus, .fs-title:focus, #fs-weak:focus { outline: none; }
+.fs-panel:focus, .fs-title:focus, #fs-fear-title:focus { outline: none; }
 
 .fs-title {
   font-family: 'Noto Serif TC', serif;
@@ -273,28 +273,6 @@
   border-bottom: 1px solid var(--fs-line);
   overflow-wrap: anywhere;
 }
-.fs-weak-item {
-  border-left: 3px solid var(--fs-weak);
-  padding-left: 1.25rem;
-  margin: 0.6rem 0 2rem;
-}
-.fs-weak-name {
-  font-family: 'Noto Serif TC', serif;
-  font-size: clamp(2.2rem, 9vw, 3.2rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.3;
-  color: var(--fs-weak);
-}
-/* 四項同分時沒有「弱項」，不用警示色 */
-.fs-weak-even { border-left-color: var(--accent1); }
-.fs-weak-even .fs-weak-name { color: var(--ink); font-size: clamp(1.8rem, 7vw, 2.4rem); margin-bottom: 0.6rem; }
-.fs-weak-theory {
-  font-size: 0.82rem;
-  color: var(--text-soft);
-  letter-spacing: 0.06em;
-  margin-bottom: 0.9rem;
-}
 .fs-weak-desc {
   font-size: 1rem;
   font-weight: 400;
@@ -326,27 +304,51 @@
   line-height: 1.7;
   margin-top: 0.6rem;
 }
-.fs-priority { margin: 1.8rem 0; }
-.fs-priority-options { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
-.fs-priority-options .is-selected { background: var(--ink); color: var(--paper); }
-.fs-plan {
-  margin: 2rem 0;
-  padding: 1.35rem;
-  background: var(--paper-warm);
-  border-top: 3px solid var(--accent1);
-}
-.fs-plan-title {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 1.35rem;
+/* 三步：在慌什麼、選行動、選日子 */
+.fs-choices { display: grid; gap: 0.6rem; margin-top: 1.1rem; }
+.fs-choice {
+  display: flex;
+  gap: 0.9rem;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.7;
+  text-align: left;
   color: var(--ink);
-  margin: 0.25rem 0 0.5rem;
+  background: var(--paper);
+  border: 1px solid #cfc4b1;
+  border-radius: 12px;
+  padding: 0.85rem 1.1rem;
+  cursor: pointer;
 }
-.fs-plan-context, .fs-plan-bridge { color: var(--text-mid); font-size: 0.95rem; line-height: 1.85; }
-.fs-plan-grid { display: grid; gap: 0.65rem; margin-top: 1.2rem; }
-.fs-plan-grid article { padding: 0.85rem 1rem; background: rgba(255,255,255,0.62); }
-.fs-plan-grid h3 { color: var(--accent1); font-size: 0.82rem; font-weight: 500; margin-bottom: 0.25rem; }
-.fs-plan-grid p { color: var(--ink); font-size: 0.95rem; line-height: 1.8; }
-.fs-plan-bridge { margin-top: 1rem; font-size: 0.86rem; }
+.fs-choice-size { flex: 0 0 4.2rem; font-weight: 500; color: var(--accent1); }
+.fs-choice:hover:not(.is-on), .fs-day:hover:not(.is-on) { background: var(--paper-warm); }
+.fs-choice.is-on, .fs-day.is-on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.fs-choice.is-on .fs-choice-size { color: var(--accent3); }
+.fs-choice:focus-visible, .fs-day:focus-visible, .fs-more:focus-visible { outline: 2px solid var(--accent1); outline-offset: 2px; }
+.fs-more {
+  font: inherit;
+  font-size: 0.95rem;
+  min-height: 44px;
+  margin-top: 0.4rem;
+  color: var(--text-mid);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.fs-plan { margin: 2rem 0; padding: 1.35rem; background: var(--paper-warm); border-radius: 12px; }
+.fs-plan-title { font-family: 'Noto Serif TC', serif; font-size: 1.25rem; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.fs-step-label { margin-top: 1.3rem; font-size: 0.9rem; color: var(--accent1); }
+.fs-say { margin: 0.4rem 0 0.8rem; padding: 0.9rem 1.1rem; background: var(--paper); border-radius: 12px; line-height: 1.9; white-space: pre-line; overflow-wrap: anywhere; }
+.fs-say-msg { margin-left: 0.6rem; font-size: 0.9rem; color: var(--accent1); }
+#fs-step-link { margin-top: 1rem; }
+#fs-step-link[hidden] { display: none; } /* .fs-btn 的 display 會蓋掉 hidden */
+#fs-days-title { margin-top: 1.8rem; }
+.fs-days { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.fs-day { font: inherit; font-size: 0.95rem; min-height: 44px; padding: 0.5rem 0.9rem; color: var(--ink); background: var(--paper); border: 1px solid #cfc4b1; border-radius: 12px; cursor: pointer; }
+.fs-card p:last-child { font-family: 'Noto Serif TC', serif; font-size: 1.15rem; font-weight: 600; line-height: 1.8; color: var(--ink); }
+.fs-keep { margin: 2rem 0; }
 
 .fs-subtitle {
   font-family: 'Noto Serif TC', serif;
@@ -430,20 +432,6 @@
   padding-top: 1.4rem;
   border-top: 1px solid var(--fs-line);
 }
-/* ── 結果：寄 PDF 報告 ── */
-.fs-report { margin-bottom: 2.4rem; }
-.fs-report .fs-note { margin-bottom: 1.4rem; }
-.fs-report-msg {
-  font-size: 0.92rem;
-  font-weight: 400;
-  color: var(--text-main);
-  line-height: 1.8;
-  margin-top: 0.9rem;
-  overflow-wrap: anywhere;
-}
-.fs-report-msg:empty { display: none; }
-.fs-report-msg.is-error { color: var(--fs-weak); }
-
 .fs-result-actions {
   padding-top: 1.8rem;
   border-top: 1px solid var(--fs-line);
@@ -452,7 +440,6 @@
   gap: 0.75rem;
 }
 @media (min-width: 560px) {
-  .fs-plan-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 420px) {
