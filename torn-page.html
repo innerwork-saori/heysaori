@@ -22,6 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/saori-base.css">
 <link rel="stylesheet" href="css/torn-page.css">
+<link rel="stylesheet" href="css/result-share.css">
 <link rel="stylesheet" href="css/glass.css" media="screen">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZJ4RQTVK1"></script>
@@ -29,7 +30,8 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-JZJ4RQTVK1');
+  // 網址 # 後面是使用者的結果，不送給 GA
+  gtag('config', 'G-JZJ4RQTVK1', { page_location: location.href.split('#')[0] });
 </script>
 </head>
 <body>
@@ -59,6 +61,7 @@
 
 <main><section class="book" id="app" aria-live="polite"></section></main>
 
+<script src="js/result-share.js"></script>
 <script src="js/torn-page.js"></script>
 </body>
 </html>

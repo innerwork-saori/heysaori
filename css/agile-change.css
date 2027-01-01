@@ -661,6 +661,12 @@ body {
   color: var(--accent1);
 }
 
+#section-result { scroll-margin-top: 4.5rem; } /* 不要被固定的導覽列蓋住 */
+.result-meta { font-size: 0.9rem; color: var(--text-mid); }
+.result-meta:empty { display: none; }
+.result-keep { margin: 2.5rem 0; }
+.result-keep h3 { font-family: 'Noto Serif TC', serif; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.05em; color: var(--ink); }
+
 /* Result action buttons row */
 .result-actions {
   display: flex;

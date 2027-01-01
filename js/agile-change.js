@@ -167,6 +167,7 @@
       scaleHigh: 'Strongly agree',
       prevBtn: '← Previous',
       restartBtn: 'Take it again',
+      keepTitle: 'Keep this result',
       contactBtn: 'Talk with Saori →',
       footerRole: 'Software Engineer · Systems Analyst · Career Counselor',
       footerLink: 'Life Exploration Notes · heysaori.com',
@@ -178,6 +179,8 @@
     /* JS 動態產生的文字 */
     progress: function (n, total) { return 'Question ' + n + ' of ' + total; },
     scoreAria: function (v) { return v + ' points'; },
+    shareNote: 'The link and image include your five scores, the completion time, and the name you enter. This site doesn\'t store them, but anyone with the link can see them.',
+    imageLead: 'My agile mindset',
     resultError: 'Couldn\'t load your results. Please take the quiz again.',
 
     levels: {
@@ -409,6 +412,7 @@
   }
 
   function resetQuiz() {
+    ResultShare.clear();
     state.answers = {};
     state.phase = 'start';
     state.currentIndex = 0;
@@ -600,8 +604,39 @@
 
     var result = calculateResults(state.answers, config);
     state.phase = 'result';
+    ResultShare.write({ code: encodeAnswers(state.answers), time: Date.now() });
     renderResult(result);
     track('agile_complete', { level: result.overallLevel, lang: state.lang });
+  }
+
+  /**
+   * encodeAnswers / decodeAnswers
+   * 網址只放五個構面的總分（每個 3–30，例如 21-18-24-20-15），不放每一題的答案。
+   * 還原時把構面總分記在該構面的第一題，calculateResults 算出來的分數會一樣。
+   */
+  function encodeAnswers(answers) {
+    return QUIZ_CONFIG.categories.map(function (cat) {
+      return cat.questionIds.reduce(function (sum, id) { return sum + answers[id]; }, 0);
+    }).join('-');
+  }
+
+  function decodeAnswers(code) {
+    if (!/^\d{1,2}(-\d{1,2}){4}$/.test(code)) return null;
+    var sums = code.split('-').map(Number);
+    if (sums.some(function (n) { return n < 3 || n > 30; })) return null;
+    var answers = {};
+    QUIZ_CONFIG.categories.forEach(function (cat, i) { answers[cat.questionIds[0]] = sums[i]; });
+    return answers;
+  }
+
+  // 網址帶著結果時（重新整理、按上一頁回來、打開別人傳的連結）直接顯示結果
+  function openFromLink() {
+    var saved = ResultShare.read();
+    var answers = saved && decodeAnswers(saved.code);
+    if (!answers) return;
+    state.answers = answers;
+    state.phase = 'result';
+    renderResult(calculateResults(answers, state.config));
   }
 
   /**
@@ -725,8 +760,35 @@
       }).join('\n');
     }
 
+    renderShare(result);
+
     // 切換語言時只換文字，不要跳回頁首
     if (!(opts && opts.stay)) showSection('result');
+  }
+
+  function renderShare(result) {
+    var colors = { emerging: '#b87c6e', growing: '#b9822f', thriving: '#7a8c72' };
+    var name = isEn() ? EN.ui.pageTitle : QUIZ_CONFIG.meta.title;
+    var summary = getLevelLabel(result.overallLevel) + ' ' + Math.round(result.overallScore) + '%';
+    ResultShare.mount(document.getElementById('result-share'), {
+      tool: 'agile',
+      lang: state.lang,
+      name: name,
+      note: isEn() ? EN.shareNote : '連結和圖片裡有五個構面的分數、完成時間，還有你填的名字。網站不會另外存檔，但拿到連結的人都看得到。',
+      meta: document.getElementById('result-meta'),
+      summary: function () { return summary; },
+      image: function () {
+        return {
+          title: name,
+          lead: isEn() ? EN.imageLead : '我的敏捷心態',
+          names: [{ text: summary, color: colors[result.overallLevel] }],
+          body: result.body,
+          bars: result.categories.map(function (cat) {
+            return { label: cat.label, value: Math.round(cat.score), max: 100, color: colors[cat.level] };
+          })
+        };
+      }
+    });
   }
 
   /**
@@ -795,6 +857,8 @@
 
     initQuiz();
     setLang(getInitialLang());
+    window.addEventListener('hashchange', openFromLink);
+    openFromLink();
   });
 
 })();

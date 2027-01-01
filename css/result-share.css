@@ -1,0 +1,41 @@
+/* result-share.css — 結果頁的保存與分享按鈕（搭配 js/result-share.js） */
+.rs-name { display: block; margin-top: 1rem; font-size: 0.9rem; line-height: 1.8; color: var(--text-mid); }
+.rs-name input {
+  display: block;
+  width: min(100%, 18rem);
+  font: inherit;
+  font-size: 1rem; /* 小於 16px 時 iPhone 會自動放大畫面 */
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #cfc4b1;
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+}
+.rs-name input:focus-visible { outline: 2px solid var(--accent1); outline-offset: 2px; }
+.rs-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0.8rem; }
+.rs-btn {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #cfc4b1;
+  border-radius: 12px;
+  padding: 0.7rem 1.2rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rs-btn:hover { background: var(--paper-warm); }
+.rs-btn:disabled { opacity: 0.5; cursor: wait; }
+.rs-btn:focus-visible { outline: 2px solid var(--accent1); outline-offset: 2px; }
+.rs-btn-line { border-color: var(--ink); }
+.rs-status { min-height: 1.7em; font-size: 0.95rem; line-height: 1.7; color: var(--accent1); }
+.rs-status:empty { min-height: 0; }
+.rs-preview img { display: block; width: min(100%, 18rem); margin: 0.6rem 0 1rem; border: 1px solid #e4dccd; border-radius: 12px; }
+.rs-note { font-size: 0.85rem; line-height: 1.8; color: var(--text-mid); }
+@media (max-width: 480px) {
+  .rs-name input { width: 100%; }
+  .rs-btn { flex: 1 1 100%; text-align: center; }
+  .rs-preview img { width: 100%; }
+}

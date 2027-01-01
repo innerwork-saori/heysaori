@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/saori-base.css">
   <link rel="stylesheet" href="css/work-style.css">
+  <link rel="stylesheet" href="css/result-share.css">
   <link rel="stylesheet" href="css/glass.css" media="screen">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZJ4RQTVK1"></script>
@@ -18,7 +19,8 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-JZJ4RQTVK1');
+  // 網址 # 後面是使用者的結果，不送給 GA
+  gtag('config', 'G-JZJ4RQTVK1', { page_location: location.href.split('#')[0] });
 </script>
 </head>
 <body>
@@ -72,7 +74,8 @@
 
   <!-- ── 結果 ── -->
   <section class="ws-panel" id="ws-result" hidden>
-    <p class="ws-set-label">你通常是</p>
+    <p class="ws-set-label" id="ws-result-meta"></p>
+    <p class="ws-set-label" id="ws-result-label"></p>
     <div id="ws-top" tabindex="-1"></div>
 
     <div class="ws-partner">
@@ -90,6 +93,11 @@
       <div id="ws-low-text"></div>
     </div>
 
+    <div class="ws-keep">
+      <h3 class="ws-subtitle">留下這份結果</h3>
+      <div id="ws-share"></div>
+    </div>
+
     <p class="ws-note ws-disclaimer">這是幫助你觀察自己的小練習，不是心理測驗。情境與類型皆為自行撰寫。</p>
     <div class="ws-result-actions">
       <a href="booking.html" class="ws-btn">帶著結果預約諮詢</a>
@@ -99,6 +107,7 @@
 
 </main>
 
+<script src="js/result-share.js"></script>
 <script src="js/work-style.js"></script>
 </body>
 </html>

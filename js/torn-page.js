@@ -68,9 +68,10 @@ function paint(html, keepScroll){
   app.scrollIntoView({block:'start'});
 }
 function start(firstLoad){
+  ResultShare.clear();
   paint(`<h2>先選一個長度</h2>
     <p class="lead">完整版分成 4 章，適合自己慢慢玩。現場版比較短，適合和一群人一起玩。</p>
-    <p class="facts">不用登入，答案不會被存下來。</p>
+    <p class="facts">不用登入，網站不會存下你的答案。</p>
     <div class="row"><button class="btn" id="full">完整版：28 題，約 8 分鐘</button>
     <button class="btn ghost" id="quick">現場版：8 題，約 3 分鐘</button></div>`, firstLoad === true);
   document.getElementById('full').onclick = () => begin(false);
@@ -133,40 +134,76 @@ function choose(s){
   app.querySelectorAll('.page').forEach(p => p.onclick = () => { answers.push(+p.dataset.n); next(); });
   app.querySelector('.back').onclick = goBack;
 }
-function pattern(t){
-  const count = {}, total = {};
-  steps.forEach((s,i) => { if (!s.round) return;
-    [s.round.a[0], s.round.b[0]].forEach(k => total[k] = (total[k]||0)+1);
-    const k = slipOf(i)[0]; count[k] = (count[k]||0)+1; });
+/* ── 結果 ↔ 網址（見 result-share.js）─────────────────
+   完整版 f-題號選項-八種類型各留下幾次，例如 f-12a-43251670；現場版只有 q-題號選項。
+   題號是全部題目由上往下數（從 0 開始），所以上線後不要調換題目順序，不然舊連結會對到別張紙條。 */
+const ROUNDS = CHAPTERS.flatMap(c => c.rounds);
+const KINDS = Object.keys(TYPES);
+const PER_TYPE = 7;   // 完整版每種類型出現的次數
+
+function currentResult(){
+  const i = answers[answers.length-1], full = steps.some(s => s.keep), count = {};
+  steps.forEach((s,n) => { if (s.round) { const k = slipOf(n)[0]; count[k] = (count[k]||0)+1; } });
+  return {full, n:ROUNDS.indexOf(steps[i].round), k:answers[i], count};
+}
+const encode = r => `${r.full?'f':'q'}-${r.n}${r.k}` + (r.full ? '-' + KINDS.map(k => r.count[k]||0).join('') : '');
+function decode(code){
+  const m = /^(?:q-(\d{1,2})([ab])|f-(\d{1,2})([ab])-([0-7]{8}))$/.exec(code || '');
+  if (!m) return null;
+  const full = !!m[5], n = +(full ? m[3] : m[1]), k = full ? m[4] : m[2], count = {};
+  if (!ROUNDS[n] || (!full && !ROUNDS[n].quick)) return null;
+  if (full) {
+    [...m[5]].forEach((c,i) => { if (+c) count[KINDS[i]] = +c; });
+    if (Object.values(count).reduce((a,b) => a+b, 0) !== ROUNDS.length || !count[ROUNDS[n][k][0]]) return null;
+  }
+  return {full, n, k, count};
+}
+
+function pattern(t, count){
   const max = Math.max(...Object.values(count));
   const top = Object.keys(count).filter(k => count[k] === max);
-  const times = `${total[t]} 次裡留下了 ${count[t]} 次`;
+  const times = `${PER_TYPE} 次裡留下了 ${count[t]} 次`;
   if (top.includes(t)) return `它出現的 ${times}，${top.length>1?'是你最常留下的其中一種':'也是你最常留下的'}。`;
   return `它出現的 ${times}。你更常留下的是${top.map(k=>`「${TYPES[k].name}」`).join('、')}，最後撕不掉的卻是這一張。想想看，差別在哪裡？`;
 }
 function result(){
-  track('torn_page_complete', {mode: steps.some(s => s.keep) ? 'full' : 'quick'});
-  const slip = slipOf(answers[answers.length-1]), t = slip[0], x = TYPES[t];
-  paint(`<p class="count">你撕不掉的是「${slip[1]}」</p>
+  const r = currentResult();
+  track('torn_page_complete', {mode: r.full ? 'full' : 'quick'});
+  ResultShare.write({code: encode(r), time: Date.now()});
+  showResult(r, false);
+}
+// 網址帶著結果時（重新整理、按上一頁回來、打開別人傳的連結）直接顯示結果
+function openFromLink(){
+  const saved = ResultShare.read(), r = saved && decode(saved.code);
+  if (r) showResult(r, true);
+  return !!r;
+}
+function showResult(r, fromLink){
+  const slip = ROUNDS[r.n][r.k], t = slip[0], x = TYPES[t];
+  paint(`<p class="count" id="meta" aria-live="off"></p>
+    <p class="count">${fromLink?'撕不掉的是':'你撕不掉的是'}「${slip[1]}」</p>
     <h2>${x.name}</h2>
     <p class="lead">${x.desc}</p>
     <p class="cost">${x.cost}</p>
-    ${steps.some(s => s.keep) ? `<p class="cost">${pattern(t)}</p>` : ''}
+    ${r.full ? `<p class="cost">${pattern(t, r.count)}</p>` : ''}
     <p class="ask">${x.ask}</p>
     <p>在講座現場的話，和旁邊的人各說 3 分鐘。</p>
     <div class="row"><button class="btn timer" id="timer">開始 3 分鐘</button>
-      <button class="btn ghost" id="copy">複製我的結果</button>
-      <button class="btn ghost" id="again">再玩一次</button></div>
+      <button class="btn ghost" id="again">${fromLink?'自己玩一次':'再玩一次'}</button></div>
+    <div class="sub"><h3>留下這份結果</h3><div id="share"></div></div>
     <div class="sub"><p>想帶同事、學生或社群一起玩這一頁？</p>
       <div class="row"><a class="btn ghost" href="https://heysaori.com/speaking/">邀請 Saori 演講與工作坊</a>
       <a class="btn ghost" href="booking.html">一對一諮詢</a></div></div>
     <p class="note">這是用來開啟對話的小練習，不是心理測驗。構想受 Edgar Schein 的職業錨理論啟發，情境與類型名稱為自行撰寫。</p>`);
+  ResultShare.mount(document.getElementById('share'), {
+    tool: 'torn_page',
+    name: '撕不掉的那一頁',
+    note: `連結裡有你最後留下的那張紙條、${r.full ? '每種類型留下的次數、' : ''}完成時間，還有你填的名字。網站不會另外存檔，但拿到連結的人都看得到。`,
+    meta: document.getElementById('meta'),
+    summary: () => `${x.name}（${slip[1]}）`,
+    image: () => ({title:'撕不掉的那一頁', lead:`我撕不掉的是「${slip[1]}」`, names:[{text:x.name, color:'#8b6f47'}], body:x.desc + x.cost, ask:x.ask})
+  });
   document.getElementById('again').onclick = start;
-  document.getElementById('copy').onclick = async e => {
-    const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(`我撕不掉的那一頁：${slip[1]}\n我是「${x.name}」\n想問自己：${x.ask}`); b.textContent = '已複製'; }
-    catch { b.textContent = '複製失敗，請手動選取'; }
-  };
   document.getElementById('timer').onclick = e => {
     const b = e.currentTarget, end = Date.now() + 180000;
     clearInterval(clock);
@@ -179,6 +216,9 @@ function result(){
 // 只記錄點了哪個入口，不記錄作答內容
 app.addEventListener('click', e => {
   const a = e.target.closest('a');
-  if (a) track(a.href.includes('/speaking/') ? 'speaking_click' : 'booking_click', {from: 'torn_page'});
+  if (!a) return;
+  const name = a.href.includes('/speaking/') ? 'speaking_click' : a.href.includes('booking.html') ? 'booking_click' : 'line_contact_click';
+  track(name, {from: 'torn_page'});
 });
-start(true);
+window.addEventListener('hashchange', openFromLink);
+if (!openFromLink()) start(true);

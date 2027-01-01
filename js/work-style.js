@@ -1,6 +1,6 @@
 /* work-style.js — 個人風格檢核表
  * 流程：12 個工作情境，每題依序點兩個反應：最先做的 +2、接著做的 +1，累計四種風格的分數。
- * 題目、選項與類型說明皆為自行撰寫。純前端計算，不存檔、不送出。
+ * 題目、選項與類型說明皆為自行撰寫。純前端計算，不存檔、不送出；四種分數、完成時間和使用者自填的名字會放在網址 # 後面（見 result-share.js）。
  */
 
 // ─── 題庫 ────────────────────────────────────────────────────────────────────
@@ -99,7 +99,8 @@ const WS_PAIRS = {
 // ─── 狀態 ────────────────────────────────────────────────────────────────────
 const state = {
   idx: 0,
-  answers: WS_QUESTIONS.map(() => []) // 每題依序存兩個風格代號
+  answers: WS_QUESTIONS.map(() => []), // 每題依序存兩個風格代號
+  score: null // 做完或從連結打開時的四種分數
 };
 
 const el = (id) => document.getElementById(id);
@@ -129,6 +130,16 @@ function totalScore() {
   const score = { U: 0, P: 0, T: 0, A: 0 };
   state.answers.forEach((picked) => picked.forEach((t, n) => { score[t] += WS_POINTS[n]; }));
   return score;
+}
+
+// 分數 ↔ 網址（依 WS_ORDER，例如 5-6-17-8）；數字對不起來就當作沒有結果
+const encodeScore = (score) => WS_ORDER.map((t) => score[t]).join('-');
+function decodeScore(code) {
+  if (!/^\d{1,2}(-\d{1,2}){3}$/.test(code || '')) return null;
+  const nums = code.split('-').map(Number);
+  const total = WS_QUESTIONS.length * (WS_POINTS[0] + WS_POINTS[1]);
+  if (nums.some((n) => n > WS_MAX_PER_TYPE) || nums.reduce((a, b) => a + b, 0) !== total) return null;
+  return Object.fromEntries(WS_ORDER.map((t, i) => [t, nums[i]]));
 }
 
 function typesAt(score, value) {
@@ -192,8 +203,8 @@ function renderQuestion() {
   renderCount();
 }
 
-function renderResult() {
-  const score = totalScore();
+function renderResult(fromLink) {
+  const score = state.score;
   const top = topTypes(score);
   const low = lowTypes(score);
 
@@ -212,7 +223,7 @@ function renderResult() {
 
   el('ws-bars').innerHTML = WS_ORDER.map((t) => {
     const pct = Math.round(score[t] / WS_MAX_PER_TYPE * 100);
-    return `<li class="ws-bar" data-type="${t}">
+    return `<li class="ws-bar" id="ws-bar-${t}" data-type="${t}">
       <span class="ws-bar-name">${WS_TYPES[t].label}</span>
       <span class="ws-bar-track"><span class="ws-bar-fill" style="width:${pct}%"></span></span>
       <span class="ws-bar-score">${score[t]}</span>
@@ -220,6 +231,9 @@ function renderResult() {
   }).join('');
 
   renderPartner(null);
+  renderShare(top);
+  el('ws-result-label').textContent = fromLink ? '這份結果是' : '你通常是';
+  el('ws-again').textContent = fromLink ? '自己做一次' : '再做一次';
 
   // 四種同分時沒有「最少」可言
   el('ws-low').hidden = top.length === WS_ORDER.length;
@@ -236,10 +250,30 @@ function renderPartner(type) {
     el('ws-partner-text').innerHTML = '';
     return;
   }
-  const mine = topTypes(totalScore());
+  const mine = topTypes(state.score);
   el('ws-partner-text').innerHTML = mine.map((t) =>
     `<p class="ws-partner-why">${mine.length > 1 ? `<b>你${WS_TYPES[t].label}時：</b>` : ''}${WS_PAIRS[pairKey(t, type)]}</p>`
   ).join('') + `<p class="ws-note">下次可以先這樣說</p><p class="ws-partner-say">${WS_PARTNERS[type].say}</p>`;
+}
+
+function renderShare(top) {
+  const names = top.map((t) => WS_TYPES[t].name);
+  const color = (t) => getComputedStyle(el('ws-top').querySelector(`[data-type="${t}"]`) || el(`ws-bar-${t}`)).getPropertyValue('--type').trim();
+  ResultShare.mount(el('ws-share'), {
+    tool: 'work_style',
+    name: '個人風格檢核表',
+    note: '連結和圖片裡有四種分數、完成時間，還有你填的名字。網站不會另外存檔，但拿到連結的人都看得到。',
+    meta: el('ws-result-meta'),
+    summary: () => names.join('、'),
+    image: () => ({
+      title: '個人風格檢核表',
+      lead: '事情來了，我通常是',
+      names: top.map((t) => ({ text: WS_TYPES[t].name, color: color(t) })),
+      body: top.length === 1 ? WS_TYPES[top[0]].trait : '',
+      ask: top.length === 1 ? WS_TYPES[top[0]].ask : '',
+      bars: WS_ORDER.map((t) => ({ label: WS_TYPES[t].label, value: state.score[t], max: WS_MAX_PER_TYPE, color: color(t) }))
+    })
+  });
 }
 
 // ─── GA 事件 ─────────────────────────────────────────────────────────────────
@@ -253,7 +287,7 @@ document.addEventListener('click', function (e) {
   if (!link) return;
   const href = link.getAttribute('href');
   if (href.indexOf('booking.html') >= 0) track('booking_click');
-  else if (href.indexOf('lin.ee') >= 0) track('line_contact_click');
+  else if (href.indexOf('lin.ee') >= 0 || href.indexOf('line.me') >= 0) track('line_contact_click');
 });
 
 // ─── 事件 ────────────────────────────────────────────────────────────────────
@@ -268,7 +302,9 @@ function handleStart() {
 function handleNext() {
   if (state.answers[state.idx].length !== WS_POINTS.length) return;
   if (state.idx === WS_QUESTIONS.length - 1) {
-    const top = renderResult();
+    state.score = totalScore();
+    ResultShare.write({ code: encodeScore(state.score), time: Date.now() });
+    const top = renderResult(false);
     showPanel('ws-result');
     focusTop(el('ws-top'), el('ws-result'));
     track('work_style_complete', { type: top.map((t) => WS_TYPES[t].name).join(',') });
@@ -290,8 +326,20 @@ function handleBack() {
 }
 
 function handleAgain() {
+  ResultShare.clear();
   showPanel('ws-home');
   focusTop(el('ws-home'));
+}
+
+// 網址帶著結果時（重新整理、按上一頁回來、打開別人傳的連結）直接顯示結果
+function openFromLink() {
+  const saved = ResultShare.read();
+  const score = saved && decodeScore(saved.code);
+  if (!score) return;
+  state.score = score;
+  renderResult(true);
+  showPanel('ws-result');
+  focusTop(el('ws-top'), el('ws-result'));
 }
 
 function init() {
@@ -315,6 +363,8 @@ function init() {
     // 重繪後把焦點放回同一格，鍵盤操作才不會掉
     el('ws-grid').querySelector(`[data-t="${type}"]`).focus({ preventScroll: true });
   });
+  window.addEventListener('hashchange', openFromLink);
+  openFromLink();
 }
 
 init();

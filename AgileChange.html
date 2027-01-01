@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/saori-base.css">
 <link rel="stylesheet" href="css/agile-change.css">
+<link rel="stylesheet" href="css/result-share.css">
 <link rel="stylesheet" href="css/glass.css" media="screen">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZJ4RQTVK1"></script>
@@ -15,7 +16,8 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-JZJ4RQTVK1');
+  // 網址 # 後面是使用者的結果，不送給 GA
+  gtag('config', 'G-JZJ4RQTVK1', { page_location: location.href.split('#')[0] });
 </script>
 </head>
 <body>
@@ -186,6 +188,7 @@
   <div class="result-container">
     <!-- 整體分數 -->
     <div class="result-overall">
+      <p id="result-meta" class="result-meta"></p>
       <div id="result-score-display" class="result-score"></div>
       <h2 id="result-headline"></h2>
       <p id="result-body"></p>
@@ -194,6 +197,12 @@
     <!-- 5 大分類結果 -->
     <div id="result-categories" class="result-categories">
       <!-- 由 JS 動態產生分類卡片 -->
+    </div>
+
+    <!-- 結果連結、圖片、傳給 Saori（js/result-share.js） -->
+    <div class="result-keep">
+      <h3 data-i18n="keepTitle">留下這份結果</h3>
+      <div id="result-share"></div>
     </div>
 
     <!-- 行動按鈕 -->
@@ -224,6 +233,7 @@
   </div>
 </footer>
 
+<script src="js/result-share.js"></script>
 <script src="js/agile-change.js"></script>
 </body>
 </html>
