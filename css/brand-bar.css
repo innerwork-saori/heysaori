@@ -1,0 +1,57 @@
+/* ══════════════════════════════════════════════════════════════
+   品牌列 — 頁面頂端的「人生探索手札」招牌，讓人知道和 heysaori.com 是同一個站
+   - 顏色與字體沿用 WordPress 主站頁首，刻意不用 saori-base 的米色系
+   - .profile 相關樣式只用在 links.css 版面的頁面，本檔需放在 links.css 之後
+   ══════════════════════════════════════════════════════════════ */
+:root { --brand-bar-height: 56px; }
+
+html { scroll-padding-top: calc(var(--brand-bar-height) + 1rem); }
+body { padding-top: var(--brand-bar-height); }
+
+.brand-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: var(--brand-bar-height);
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: #025e5d;
+  border-bottom: 2px solid var(--accent3); /* 細金線：接起上方墨綠與下方黑金 */
+  font-family: 'Helvetica Neue', Arial, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  white-space: nowrap;
+}
+.brand-bar a { color: #fff; text-decoration: none; }
+.brand-bar a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
+
+.brand-bar-home {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.brand-bar-home img { width: auto; height: 40px; }
+
+.brand-bar-back { padding: 0.6rem 0; font-size: 0.85rem; font-weight: 400; }
+.brand-bar-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* 簡介區的黑改用主站的綠黑（#15201a），和品牌列同一個底調；金色光暈與 links.css 相同 */
+.profile { background: #15201a; }
+.profile-bg {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 85%, rgba(196,149,106,0.12) 0%, transparent 65%),
+    linear-gradient(160deg, #15201a 0%, #1b2a22 60%, #131d18 100%);
+}
+
+/* 電腦版：左欄固定區塊要扣掉品牌列的高度 */
+@media (min-width: 960px) {
+  .profile {
+    top: var(--brand-bar-height);
+    height: calc(100vh - var(--brand-bar-height));
+    align-items: safe center; /* 卡片比畫面高時（例如展開 QR Code）靠上對齊，頂端才不會被切掉 */
+  }
+}
