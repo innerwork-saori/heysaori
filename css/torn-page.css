@@ -1,0 +1,115 @@
+/* torn-page.css — 撕不掉的那一頁（繼承 saori-base.css）
+ * 版頭、配色、按鈕和其他職涯工具頁相同；筆記本與撕邊紙條是這一頁的特色。
+ */
+:root{
+  --line:#e4dccd; --note:#f6e8cd;
+  --hand:'LXGW WenKai TC','Noto Serif TC',serif;
+}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+main :focus-visible{outline:2px solid var(--accent1);outline-offset:2px}
+h2:focus{outline:none}
+
+/* ── Hero：與 work-style、career-interest 等工具頁相同 ── */
+.hero {
+  background: var(--ink);
+  padding: 9rem 2rem 5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 80%, rgba(196,149,106,0.1) 0%, transparent 65%),
+    linear-gradient(160deg, #1c1a17 0%, #252018 60%, #1e1b14 100%);
+}
+.hero-lines { position: absolute; inset: 0; pointer-events: none; }
+.hero-lines svg { width: 100%; height: 100%; }
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.hero-label {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--accent3);
+  letter-spacing: 0.25em;
+  margin-bottom: 1.4rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.2s ease forwards;
+}
+.hero-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 600;
+  color: var(--paper);
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  margin-bottom: 1.2rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.4s ease forwards;
+}
+.hero-divider {
+  width: 40px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent3), transparent);
+  margin: 0 auto 1.4rem;
+  opacity: 0;
+  animation: fadeIn 0.9s 0.6s ease forwards;
+}
+.hero-desc {
+  font-size: 0.85rem;
+  color: rgba(250,247,242,0.45);
+  letter-spacing: 0.06em;
+  line-height: 2;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.75s ease forwards;
+}
+
+main{max-width:760px;min-height:100vh;margin:0 auto;padding:3rem 1rem 6rem}
+
+/* 手札 */
+.book{position:relative;background:var(--paper);border-radius:4px 14px 14px 4px;padding:2.2rem 2rem 2.2rem 4.2rem;box-shadow:0 16px 40px rgba(90,70,40,.16);font-weight:400;scroll-margin-top:5rem}
+.book::before{content:"";position:absolute;left:1.15rem;top:1.4rem;bottom:1.4rem;width:14px;background:radial-gradient(circle at 7px 7px,#dccfb8 6px,transparent 6.5px) 0 0/14px 34px repeat-y}
+.book::after{content:"";position:absolute;left:3.1rem;top:0;bottom:0;width:1px;background:#d9a79c}
+h2{font-family:'Noto Serif TC',serif;font-weight:600;font-size:clamp(1.35rem,4vw,1.7rem);line-height:1.5;letter-spacing:.05em;color:var(--ink);text-wrap:balance}
+.lead{margin-top:1rem;max-width:32em;color:var(--text-mid)}
+.facts{margin:1.2rem 0 1.6rem;color:var(--text-mid);font-size:.92rem}
+.btn{display:inline-block;min-height:48px;padding:.75rem 1.6rem;border:1px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--paper);font-size:.95rem;font-weight:500;line-height:1.5;text-decoration:none}
+.btn:hover{background:var(--ink-soft)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#cfc4b1}
+.btn.ghost:hover{background:var(--paper-warm)}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
+
+/* 二選一 */
+.count{font-size:.9rem;color:var(--text-mid);margin-bottom:.5rem}
+.slips{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.slip{min-height:150px;padding:1.3rem 1.1rem;text-align:left;font-family:var(--hand);font-size:1.16rem;line-height:1.6;background:#fff;box-shadow:0 3px 10px rgba(60,45,20,.18);clip-path:polygon(0 0,100% 0,100% 95%,94% 100%,87% 96%,79% 100%,71% 96%,63% 100%,55% 96%,47% 100%,39% 96%,31% 100%,23% 96%,15% 100%,7% 96%,0 100%);transition:transform .25s,background .2s}
+.slip:hover{background:#fdf6e9;transform:translateY(-3px)}
+.slip:focus-visible{outline-offset:-5px}
+.slip.keep{background:var(--note);transform:translateY(26px) scale(.96)}
+.slip.toss{transform:translateY(-50px) rotate(7deg);opacity:0;transition:transform .45s,opacity .4s}
+.back{margin-top:1.2rem;min-height:44px;color:var(--text-mid);text-decoration:underline;text-underline-offset:4px}
+.back:disabled{visibility:hidden}
+.kept{margin-top:1.4rem;border-top:1px solid var(--line)}
+.kept li{list-style:none;padding:.45rem 0;border-bottom:1px solid var(--line);font-family:var(--hand);color:var(--text-mid)}
+.kept li.new{animation:write .5s}
+@keyframes write{from{opacity:0;transform:translateY(-14px)}}
+
+/* 最後一頁 */
+.pages{margin-top:1.3rem;border-top:1px solid var(--line)}
+.page{display:block;width:100%;text-align:left;padding:.85rem .6rem;border-bottom:1px solid var(--line);font-family:var(--hand);font-size:1.12rem}
+.page:hover{background:var(--note)}
+.cost{margin-top:1.1rem;max-width:34em}
+.ask{margin:1.6rem 0;padding:1.2rem 1.3rem;background:var(--note);font-family:var(--hand);font-size:1.25rem;line-height:1.6}
+.timer{font-variant-numeric:tabular-nums}
+.sub{margin-top:1.8rem;padding-top:1.3rem;border-top:1px solid var(--line)}
+.note{margin-top:1.6rem;font-size:.85rem;color:var(--text-mid)}
+@media(max-width:560px){
+  main{padding:1rem .6rem 2rem}
+  .book{padding:1.6rem 1.1rem 1.8rem 3rem}
+  .book::before{left:.6rem}.book::after{left:2.2rem}
+  .slips{grid-template-columns:1fr;gap:.8rem}.slip{min-height:0;padding-bottom:1.7rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
