@@ -113,6 +113,7 @@
       letter-spacing: 0.06em;
       text-align: center;
     }
+    .tools-heading-next { margin-top: 4.5rem; } /* 第二區（諮詢專用）和上一區拉開 */
     .tools-lead {
       font-size: 0.85rem;
       color: var(--text-soft);
@@ -244,6 +245,10 @@
       outline: 2px solid var(--accent1);
       outline-offset: 2px;
     }
+
+    /* 主按鈕下方的次要入口（已有存取碼的人） */
+    .tool-access { margin-top: 1rem; font-size: 0.86rem; font-weight: 400; color: var(--text-mid); }
+    .tool-access a { color: var(--accent1); text-underline-offset: 4px; }
 
     /* 小亮點列表 */
     .tool-highlights {
