@@ -265,6 +265,31 @@
     }
     .tool-highlights li:last-child { border-bottom: 1px solid rgba(0,0,0,0.08); }
 
+    /* LINE 領取：每一列是一個連結，版面和痛點清單一致 */
+    .line-item {
+      display: grid;
+      grid-template-columns: 1fr auto 1.1rem;
+      align-items: center;
+      column-gap: 1.5rem;
+      padding: 1.5rem 1.4rem;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .line-item:hover { background: var(--paper-warm); }
+    .line-item:focus-visible {
+      outline: 2px solid var(--accent1);
+      outline-offset: -2px;
+    }
+    .line-arrow { color: var(--accent1); }
+    .line-status {
+      min-height: 1.6em;
+      margin-top: 1rem;
+      font-size: 0.86rem;
+      color: var(--text-mid);
+      text-align: center;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .tool-body { animation: none; }
       .tool-toggle::before, .tool-toggle::after { transition: none; }
@@ -428,14 +453,16 @@
     }
     @media (max-width: 700px) {
       /* 工具名稱換到痛點下方，開合記號留在右側 */
-      .tool-summary {
+      .tool-summary,
+      .line-item {
         grid-template-columns: 1fr 1.1rem;
         row-gap: 0.3rem;
         padding: 1.3rem 1rem;
       }
       .tool-pain { grid-column: 1; }
       .tool-name { grid-column: 1; grid-row: 2; white-space: normal; }
-      .tool-toggle { grid-column: 2; grid-row: 1 / span 2; }
+      .tool-toggle,
+      .line-arrow { grid-column: 2; grid-row: 1 / span 2; }
       .tool-body { grid-template-columns: 1fr; gap: 1.6rem; padding: 0 1rem 1.8rem; }
     }
     @media (max-width: 480px) {

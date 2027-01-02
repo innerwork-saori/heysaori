@@ -20,7 +20,7 @@
   <link rel="shortcut icon" href="/favicon.ico?v=1" type="image/x-icon">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/saori-base.css">
-<link rel="stylesheet" href="css/self-discovery.css">
+<link rel="stylesheet" href="css/self-discovery.css?v=2">
 <link rel="stylesheet" href="css/glass.css" media="screen">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZJ4RQTVK1"></script>
@@ -214,6 +214,29 @@
 
   </div>
 
+  <!-- LINE 領取：內容留在 LINE，對方送出關鍵字 Saori 才會收到訊息。
+       data-keyword 要和 LINE 後台「關鍵字回應」的文字完全相同，改之前先核對後台 -->
+  <h2 class="tools-heading tools-heading-next">還不想做測驗？先拿一份回去</h2>
+  <p class="tools-lead">點一句最像你的，加 LINE 免費領取。</p>
+  <div class="tool-list line-list">
+    <a class="tool-item line-item" href="https://lin.ee/mG0aU30" target="_blank" rel="noopener" data-keyword="自評小表">
+      <span class="tool-pain">「頭腦亂亂的，理不出頭緒」</span>
+      <span class="tool-name">情緒與職涯狀態自評小表</span>
+      <span class="line-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="tool-item line-item" href="https://lin.ee/mG0aU30" target="_blank" rel="noopener" data-keyword="正念音頻">
+      <span class="tool-pain">「腦袋停不下來，想先靜一靜」</span>
+      <span class="tool-name">正念音頻</span>
+      <span class="line-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="tool-item line-item" href="https://lin.ee/mG0aU30" target="_blank" rel="noopener" data-keyword="Podcast探索">
+      <span class="tool-pain">「對職涯很迷惘，不知從何想起」</span>
+      <span class="tool-name">Podcast 自我探索系列</span>
+      <span class="line-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+  <p class="line-status" role="status" aria-live="polite"></p>
+
   <!-- 諮詢專用：需要存取碼、註冊名稱或由 Saori 提供，主按鈕一律導向預約 -->
   <h2 class="tools-heading tools-heading-next">想看得更深，在諮詢裡一起做</h2>
   <p class="tools-lead">這幾個工具只在諮詢中提供，做完由 Saori 陪你一起看結果。</p>
@@ -375,5 +398,6 @@
   </div>
 </footer>
 
+<script src="js/line-resources.js"></script>
 </body>
 </html>
